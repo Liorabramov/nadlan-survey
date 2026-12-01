@@ -671,6 +671,7 @@ body.deckmode{overflow:hidden}
     <button type="button" data-go="dev:area"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>בדיקת אזור<small>מחירי חדש, תמהיל ותכניות</small></span></button>
     <button type="button" data-go="dev:land"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span>ערך הקרקע<small>שיטת החילוץ ורגישות</small></span></button>
     <button type="button" data-go="dev:combo"><svg viewBox="0 0 24 24"><path d="M3 11l4-4 4 3 3-2 7 5"/><path d="M7 13l3 3a1.6 1.6 0 002.3 0l.4-.4M14 15l1.5 1.5a1.6 1.6 0 002.3-2.3L14 10.5"/></svg><span>קומבינציה<small>חלק הבעלים ורווח היזם</small></span></button>
+    <button type="button" data-go="dev:yield"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5M9 11h6"/></svg><span>נכס מניב<small>בנייה להשכרה: שכירות ותשואה</small></span></button>
     <button type="button" data-go="dev:hub"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span>אתרי תכנון ובדיקות<small>קישורים רשמיים וצ'ק-ליסט</small></span></button>
   </div>
   <div class="rg" role="group" aria-labelledby="rg4"><h2 id="rg4">תיווך</h2>
@@ -842,7 +843,8 @@ body.deckmode{overflow:hidden}
       <button role="tab" data-step="area" aria-selected="true"><b>1</b>בדיקת אזור</button>
       <button role="tab" data-step="land" aria-selected="false"><b>2</b>ערך הקרקע</button>
       <button role="tab" data-step="combo" aria-selected="false"><b>3</b>קומבינציה</button>
-      <button role="tab" data-step="hub" aria-selected="false"><b>4</b>אתרי תכנון ובדיקות</button>
+      <button role="tab" data-step="yield" aria-selected="false"><b>4</b>נכס מניב</button>
+      <button role="tab" data-step="hub" aria-selected="false"><b>5</b>אתרי תכנון ובדיקות</button>
     </nav>
   </div>
   <div class="devbody" id="devbody">
@@ -924,6 +926,44 @@ body.deckmode{overflow:hidden}
       </div>
     </section>
 
+<section data-step="yield">
+      <div class="dgrid">
+        <div style="display:grid;gap:20px">
+          <div class="dcard"><h3>המגרש והזכויות</h3>
+            <div class="fset">
+              <label class="fld"><span>שימוש</span><select data-k="yKind"><option>תעשייה ולוגיסטיקה</option><option>משרדים</option><option>מסחר</option><option>מעורב</option></select></label>
+              <label class="fld"><span>שטח מגרש ברוטו</span><div class="in"><input type="number" step="any" data-k="yGross"><em>מ"ר</em></div><small>לא חובה. לחישוב מחיר לפי ברוטו.</small></label>
+              <label class="fld"><span>שטח מגרש נטו</span><div class="in"><input type="number" step="any" data-k="yNet"><em>מ"ר</em></div><small>אחרי הפקעות לדרכים ושטחי ציבור.</small></label>
+              <label class="fld"><span>זכויות בנייה</span><div class="in"><input type="number" step="any" data-k="yRights"><em>% מהנטו</em></div><small>לפי התב"ע. תכסית אינה זכויות: 50% תכסית × 4 קומות = 200%.</small></label>
+              <label class="fld"><span>או: שטח בנוי להשכרה</span><div class="in"><input type="number" step="any" data-k="yBuilt"><em>מ"ר</em></div><small>אם מילאת, הוא גובר על החישוב מהאחוזים.</small></label>
+            </div></div>
+          <div class="dcard"><h3>שכירות ותשואה</h3>
+            <div class="fset">
+              <label class="fld"><span>דמי שכירות</span><div class="in"><input type="number" step="any" data-k="yRent"><em>₪ למ"ר לחודש</em></div><small>ממוצע לכל הבניין. בקומות עליונות בדרך כלל נמוך יותר.</small></label>
+              <label class="fld"><span>תפוסה חסרה</span><div class="in"><input type="number" step="any" data-k="yVac"><em>%</em></div><small>חודשים ללא שוכר וזמן שיווק.</small></label>
+              <label class="fld"><span>הוצאות שלא מגולגלות לשוכר</span><div class="in"><input type="number" step="any" data-k="yOpex"><em>%</em></div><small>ניהול, ביטוח, תיקונים.</small></label>
+              <label class="fld"><span>תשואה נדרשת על העלות</span><div class="in"><input type="number" step="any" data-k="yYoc"><em>%</em></div><small>הכנסה נטו ÷ עלות כוללת. בדרך כלל 1–1.5% מעל תשואת השוק.</small></label>
+              <label class="fld"><span>תשואת שוק (Cap Rate)</span><div class="in"><input type="number" step="any" data-k="yCap"><em>%</em></div><small>לפיה מעריכים את שווי הנכס הגמור.</small></label>
+            </div></div>
+          <div class="dcard"><h3>עלויות הקמה ומימון</h3>
+            <div class="fset">
+              <label class="fld"><span>עלות בנייה</span><div class="in"><input type="number" step="any" data-k="yCb"><em>₪ למ"ר</em></div><small>ללא מע"מ. מבנה תעשייה רב-קומתי יקר יותר ממבנה חד-קומתי.</small></label>
+              <label class="fld"><span>היטלי פיתוח ואגרות</span><div class="in"><input type="number" step="any" data-k="yLev"><em>₪ למ"ר</em></div></label>
+              <label class="fld"><span>תכנון, פיקוח ותקורה</span><div class="in"><input type="number" step="any" data-k="ySoft"><em>% מהבנייה</em></div></label>
+              <label class="fld"><span>מימון בנייה</span><div class="in"><input type="number" step="any" data-k="yFin"><em>% מהעלויות</em></div></label>
+              <label class="fld"><span>ריבית על הקרקע</span><div class="in"><input type="number" step="any" data-k="yLandRate"><em>% לשנה</em></div></label>
+              <label class="fld"><span>משך עד אכלוס</span><div class="in"><input type="number" step="any" data-k="yYears"><em>שנים</em></div></label>
+              <label class="fld"><span>מס רכישה</span><div class="in"><input type="number" step="any" data-k="yTax"><em>%</em></div></label>
+            </div></div>
+          <div class="dcard"><h3>המחיר המבוקש</h3>
+            <div class="fset">
+              <label class="fld"><span>מחיר</span><div class="in"><input type="number" step="any" data-k="yAsk"><em>₪</em></div></label>
+              <label class="fld"><span>המחיר הוא</span><select data-k="yAskUnit"><option value="rights">למ"ר זכויות בנייה</option><option value="net">למ"ר קרקע נטו</option><option value="gross">למ"ר קרקע ברוטו</option><option value="total">סכום כולל</option></select></label>
+            </div></div>
+        </div>
+        <div class="dres" id="dv-yield"></div>
+      </div>
+    </section>
     <section data-step="hub">
       <div class="dcard"><h3>אתרי התכנון והמידע – במקום אחד</h3><p class="hint" style="margin:0">כל קישור נפתח בחלון חדש באתר הרשמי.</p></div>
       <div class="sites" id="dv-sites"></div>
@@ -1977,7 +2017,7 @@ function setMode(m){document.body.classList.toggle('quickmode',m==='quick');docu
 $$('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 
 /* ================= DEVELOPER MODE ================= */
-const DDEF={city:'',hood:'',plot:1000,ask:'',units:24,unitSize:110,gross:1.35,comm:0,commP:0,P:'',vatIncl:true,vat:18,cb:7500,park:1.5,cp:150000,lev:600,plan:6,sup:4,mkt:2.5,fin:4,leg:2.5,landRate:6.5,years:3.5,basis:'reg2mkt',areaAdj:10,bett:0,tax:6,profit:15,share:25,cash:0,ownerVat:true,checks:{},name:'',id:''};
+const DDEF={city:'',hood:'',plot:1000,ask:'',units:24,unitSize:110,gross:1.35,comm:0,commP:0,P:'',vatIncl:true,vat:18,cb:7500,park:1.5,cp:150000,lev:600,plan:6,sup:4,mkt:2.5,fin:4,leg:2.5,landRate:6.5,years:3.5,basis:'reg2mkt',areaAdj:10,bett:0,tax:6,profit:15,share:25,cash:0,ownerVat:true,yGross:'',yNet:'',yRights:200,yBuilt:'',yKind:'תעשייה ולוגיסטיקה',yRent:55,yVac:5,yOpex:3,yCb:5000,yLev:500,ySoft:12,yFin:4,yLandRate:6.5,yYears:2.5,yTax:6,yYoc:8,yCap:7,yAsk:'',yAskUnit:'rights',checks:{},name:'',id:''};
 let D={...DDEF,...(LS.get('ms.dev')||{})};D.checks=D.checks||{};
 S.projects=LS.get('ms.projects')||{};
 let devStep='area';
@@ -2117,14 +2157,53 @@ function devHub(){if(!$('#dv-sites').children.length){$('#dv-sites').innerHTML=S
     $('#dv-gloss').innerHTML=GLOSS.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')}
   $('#dv-checks').innerHTML=CHECKS.map(c=>`<label><input type="checkbox" data-chk="${c[0]}"${D.checks[c[0]]?' checked':''}><span><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span></label>`).join('');
   const n=CHECKS.filter(c=>D.checks[c[0]]).length;$('#dv-prog').style.width=(n/CHECKS.length*100)+'%';$('#dv-progT').textContent=`הושלמו ${n} מתוך ${CHECKS.length} בדיקות${D.name?' בפרויקט "'+D.name+'"':''}.`}
-function renderDev(){if(needCity(D.city)){ensureCity(D.city).then(ok=>{if(ok)renderDev()})}devArea();devLand();devCombo();devHub()}
+
+
+/* ================= YIELD (v19): build to lease ================= */
+const YieldEngine={
+  calc(d,over){d={...d,...(over||{})};const net=v(d.yNet),built=v(d.yBuilt)>0?v(d.yBuilt):net*v(d.yRights)/100;
+    const rent=v(d.yRent),keep=1-v(d.yVac)/100-v(d.yOpex)/100,gri=built*rent*12,noi=gri*keep;
+    const C0=built*(v(d.yCb)+v(d.yLev))*(1+v(d.ySoft)/100),f=v(d.yFin)/100,t=v(d.yTax)/100,rl=v(d.yLandRate)/100*v(d.yYears),yoc=v(d.yYoc)/100,cap=v(d.yCap)/100;
+    const L=yoc>0?(noi/yoc-C0*(1+f))/((1+t)*(1+rl)):0,TCL=L*(1+t)*(1+rl)+C0*(1+f),value=cap>0?noi/cap:0;
+    const u=d.yAskUnit,A=v(d.yAsk)*(u==='rights'?built:u==='net'?net:u==='gross'?v(d.yGross):1);
+    const r={net,built,rent,keep,gri,noi,C0,f,t,rl,yoc,cap,L,TCL,value,A,landFin:L*(1+t)*rl,buildFin:C0*f};
+    if(A>0){r.TCA=A*(1+t)*(1+rl)+C0*(1+f);r.yocA=noi/r.TCA;r.reqRent=r.TCA*yoc/(built*12*keep);r.marginA=value-r.TCA}
+    return r}};
+function devYield(){const el=$('#dv-yield');if(!el)return;const r=YieldEngine.calc(D);
+  if(!(r.built>0)||!(r.rent>0)){el.innerHTML='<div class="dcard"><h3>חסרים נתונים</h3><p style="margin:0">הזן שטח מגרש נטו וזכויות בנייה (או שטח בנוי), ודמי שכירות.</p></div>';return}
+  const pm=x=>x==null||!isFinite(x)?'—':(x*100).toFixed(1)+'%';
+  let verdict='';if(r.A>0){const ratio=r.A/Math.max(r.L,1);const good=r.yocA>=r.yoc,mid=r.yocA>=r.yoc*.85;
+    verdict=`<div class="verdict ${good?'good':mid?'mid':'bad'}"><b>במחיר המבוקש (${mil(r.A)})</b> התשואה על העלות היא ${pm(r.yocA)}, מול יעד של ${pm(r.yoc)}. כדי להגיע ליעד צריך שכירות של כ-<b>${N(r.reqRent)} ₪ למ"ר</b> לחודש${r.L>0?`, והמחיר המבוקש ${r.A>r.L?'גבוה פי '+ratio.toFixed(1)+' מ':'נמוך מ'}הערך המחושב`:''}.</div>`}
+  const warns=[];if(r.A>0&&r.L>0&&r.A/r.L>5)warns.push('<b>פער חריג.</b> המחיר המבוקש גבוה פי 5 ויותר מהערך לפי השכירות. כדאי לוודא שהמחיר מתייחס ליחידה הנכונה (למ"ר זכויות, נטו, ברוטו או סכום כולל).');
+  if(r.cap>0&&r.yoc<=r.cap)warns.push('התשואה הנדרשת על העלות נמוכה מתשואת השוק או שווה לה. לרוב יזם דורש מרווח, כי הוא נושא בסיכון הבנייה וההשכרה.');
+  const parts=[['קרקע + מס רכישה',Math.max(0,r.L)*(1+r.t),'#5E7F66'],['בנייה, היטלים ותקורה',r.C0,'#2E3A32'],['מימון',Math.max(0,r.landFin)+r.buildFin,'#B07A2A']];
+  const tot=parts.reduce((a,p)=>a+p[1],0)||1;
+  const rs=[-20,-10,0,10,20],cs=[-10,0,10],grid=rs.map(dr=>cs.map(dc=>YieldEngine.calc(D,{yRent:r.rent*(1+dr/100),yCb:v(D.yCb)*(1+dc/100)}).L)),base=r.L,mxd=Math.max(...grid.flat().map(x=>Math.abs(x-base)),1);
+  const shade=x=>{if(x<=0)return'background:rgb(155 44 44/.16);color:var(--red)';const t=(x-base)/mxd;return t>=0?`background:rgb(94 127 102/${(t*.45).toFixed(2)})`:`background:rgb(176 122 42/${(-t*.45).toFixed(2)})`};
+  el.innerHTML=`<div class="dcard lres">
+    <div class="big lhero"><div class="l">המחיר המקסימלי לקרקע · ${esc(D.yKind||'')}</div><div class="v n">${r.L>0?mil(r.L):'אין כדאיות'}</div>
+      ${r.L>0?`<div class="lmini"><span><b class="n">${N(r.L/r.built)} ₪</b>למ"ר זכויות</span><span><b class="n">${r.net?N(r.L/(r.net/1000)):'—'} ₪</b>לדונם נטו</span><span><b class="n">${mil(r.value)}</b>שווי הנכס הגמור</span></div>`:'<div>בשכירות הזו גם קרקע בחינם לא מגיעה לתשואה הנדרשת</div>'}</div>
+    ${verdict}
+    <div class="lchk"><span><b class="n">${N(r.built)} מ"ר</b>שטח בנוי להשכרה</span><span><b class="n">${mil(r.noi)}</b>הכנסה נטו בשנה (${(r.keep*100).toFixed(0)}% מהברוטו)</span><span><b class="n">${N(r.C0/r.built)} ₪</b>עלות הקמה למ"ר, בלי קרקע</span></div>
+    ${warns.length?`<div class="lwarn">${warns.map(w=>`<p>${w}</p>`).join('')}</div>`:''}
+    <div><h4 class="lh">העלות הכוללת במחיר המקסימלי</h4>
+     <div class="stack lstack" role="img" aria-label="חלוקת העלות">${parts.map(p=>{const w=p[1]/tot*100;return`<i style="width:${w.toFixed(2)}%;background:${p[2]}">${w>=9?`<em style="color:#fff">${w.toFixed(0)}%</em>`:''}</i>`}).join('')}</div>
+     <table class="brk"><tbody>${parts.map(p=>`<tr><td><i style="background:${p[2]}"></i>${p[0]}</td><td class="n">${money(p[1])}</td><td class="n pc">${(p[1]/tot*100).toFixed(1)}%</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>עלות כוללת</td><td class="n">${money(r.TCL)}</td><td class="n pc">100%</td></tr></tfoot></table>
+     <p class="hint" style="margin:6px 0 0">שווי הנכס הגמור בתשואת שוק של ${pm(r.cap)}: ${mil(r.value)}. ${r.value>r.TCL?`מרווח של ${mil(r.value-r.TCL)} מעל העלות.`:''}</p></div>
+    <div><h4 class="lh">רגישות: ערך הקרקע (מיליון ₪)</h4><p class="hint" style="margin:0 0 8px">שורות: שינוי בדמי השכירות · עמודות: שינוי בעלות הבנייה</p>
+     <table class="sens2"><thead><tr><th></th>${cs.map(x=>`<th><bdi dir="ltr">${x>0?'+':''}${x}%</bdi></th>`).join('')}</tr></thead><tbody>
+     ${rs.map((dr,i)=>`<tr><th><bdi dir="ltr">${dr>0?'+':''}${dr}%</bdi> · ${N(r.rent*(1+dr/100))}₪</th>${cs.map((dc,j)=>{const x=grid[i][j];return`<td class="n${dr===0&&dc===0?' base':''}" style="${shade(x)}">${x>0?(x/1e6).toFixed(2):'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+     <p class="hint" style="margin:8px 0 0">בנכס מניב, דמי השכירות קובעים כמעט הכול. לפני החלטה כדאי לבדוק עסקאות שכירות של מבנים דומים באותו אזור תעשייה.</p></div></div>`}
+
+function renderDev(){if(needCity(D.city)){ensureCity(D.city).then(ok=>{if(ok)renderDev()})}devArea();devLand();devCombo();devYield();devHub()}
 let devT;function devSave(){clearTimeout(devT);devT=setTimeout(()=>LS.set('ms.dev',D),300)}
 function setStep(s){devStep=s;$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.step===s));$$('#devbody>section').forEach(x=>x.classList.toggle('on',x.dataset.step===s));LS.set('ms.devStep',s);if(typeof railSync==='function')railSync()}
 $$('.steps button').forEach(b=>b.onclick=()=>setStep(b.dataset.step));
 $('#dev').addEventListener('input',e=>{const i=e.target;
   if(i.dataset.k){const k=i.dataset.k;D[k]=i.type==='checkbox'?i.checked:(i.type==='number'?(i.value===''?'':+i.value):i.value);devSave();
     if(k==='city'){$('#dl-dhood').innerHTML=opt([...new Set(S.deals.filter(r=>nrm(r.city)===nrm(D.city)).map(r=>r.hood).filter(Boolean))].sort())}
-    if(k==='city'||k==='hood')devArea();else{devLand();devCombo()}}
+    if(k==='city'||k==='hood')devArea();else if(k[0]==='y'&&k!=='years')devYield();else{devLand();devCombo()}}
   else if(i.dataset.chk){D.checks[i.dataset.chk]=i.checked;devSave();devHub()}});
 $('#pj-save').onclick=async()=>{D.name=$('#pj-name').value.trim()||D.name||((D.hood||D.city||'פרויקט')+' '+fdate(Date.now()));D.id=D.id||'pr'+Date.now().toString(36);D.savedAt=Date.now();
   const cloud=await saveDoc('projects',D.id,clone(D));devSave();devFill();devHub();toast('הפרויקט נשמר'+(cloud?'':' בדפדפן זה'))};
