@@ -658,6 +658,23 @@ body.deckmode{overflow:hidden}
 .lchk b{font-size:17px;color:var(--ink);font-weight:800}
 .lwarn{background:rgb(176 122 42/.12);border:1px solid rgb(176 122 42/.35);border-radius:8px;padding:10px 14px;font-size:14px;display:grid;gap:6px}.lwarn p{margin:0}
 @media(max-width:560px){.lchk{grid-template-columns:1fr}}
+
+/* ===== v20: zero report ===== */
+.zhead{gap:10px}.zland{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.zland .fld{min-width:240px;flex:0 1 320px}
+.zgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.zk{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:2px;box-shadow:var(--shadow)}
+.zk span{color:var(--mute);font-size:13px;font-weight:600}.zk b{font-size:clamp(22px,2.2vw,30px);font-weight:800}.zk em{font-style:normal;color:var(--mute);font-size:12.5px}
+.zk.ok{border-top:4px solid var(--ok)}.zk.mid{border-top:4px solid var(--ochre)}.zk.bad{border-top:4px solid var(--red)}
+.ztable{width:100%;border-collapse:collapse;font-size:15px}
+.ztable th{text-align:start;font-size:13px;color:var(--mute);padding:8px 6px;border-bottom:2px solid var(--ink);background:none}
+.ztable td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ztable td small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.ztable td.n,.ztable th.num{text-align:left;white-space:nowrap}.ztable td.pc{color:var(--mute);width:80px}
+.ztable tr.zsec td{background:var(--panel);font-weight:800;font-size:13.5px;color:var(--slate);padding:6px}
+.ztable tr.zsub td{font-weight:800;border-top:2px solid var(--ink)}
+.ztable tr.ztot td{font-weight:800;font-size:17px;border-bottom:0}.ztable tr.ztot.pos td{color:var(--ok)}.ztable tr.ztot.neg td{color:var(--red)}
+@media(max-width:900px){.zgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ztable{font-size:13.5px}.ztable th:nth-child(3),.ztable td:nth-child(3){display:none}}
 </style>
 </head>
 <body class="quickmode">
@@ -670,6 +687,7 @@ body.deckmode{overflow:hidden}
   <div class="rg" role="group" aria-labelledby="rg2"><h2 id="rg2">יזמות – קרקע וקומבינציה</h2>
     <button type="button" data-go="dev:area"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>בדיקת אזור<small>מחירי חדש, תמהיל ותכניות</small></span></button>
     <button type="button" data-go="dev:land"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span>ערך הקרקע<small>שיטת החילוץ ורגישות</small></span></button>
+    <button type="button" data-go="dev:zero"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>דוח אפס<small>הכנסות, הוצאות ורווח</small></span></button>
     <button type="button" data-go="dev:combo"><svg viewBox="0 0 24 24"><path d="M3 11l4-4 4 3 3-2 7 5"/><path d="M7 13l3 3a1.6 1.6 0 002.3 0l.4-.4M14 15l1.5 1.5a1.6 1.6 0 002.3-2.3L14 10.5"/></svg><span>קומבינציה<small>חלק הבעלים ורווח היזם</small></span></button>
     <button type="button" data-go="dev:yield"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5M9 11h6"/></svg><span>נכס מניב<small>בנייה להשכרה: שכירות ותשואה</small></span></button>
     <button type="button" data-go="dev:hub"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span>אתרי תכנון ובדיקות<small>קישורים רשמיים וצ'ק-ליסט</small></span></button>
@@ -842,9 +860,10 @@ body.deckmode{overflow:hidden}
     <nav class="steps" role="tablist" aria-label="שלבי הבדיקה">
       <button role="tab" data-step="area" aria-selected="true"><b>1</b>בדיקת אזור</button>
       <button role="tab" data-step="land" aria-selected="false"><b>2</b>ערך הקרקע</button>
-      <button role="tab" data-step="combo" aria-selected="false"><b>3</b>קומבינציה</button>
-      <button role="tab" data-step="yield" aria-selected="false"><b>4</b>נכס מניב</button>
-      <button role="tab" data-step="hub" aria-selected="false"><b>5</b>אתרי תכנון ובדיקות</button>
+      <button role="tab" data-step="zero" aria-selected="false"><b>3</b>דוח אפס</button>
+      <button role="tab" data-step="combo" aria-selected="false"><b>4</b>קומבינציה</button>
+      <button role="tab" data-step="yield" aria-selected="false"><b>5</b>נכס מניב</button>
+      <button role="tab" data-step="hub" aria-selected="false"><b>6</b>אתרי תכנון ובדיקות</button>
     </nav>
   </div>
   <div class="devbody" id="devbody">
@@ -909,6 +928,13 @@ body.deckmode{overflow:hidden}
       </div>
     </section>
 
+<section data-step="zero">
+      <div class="dcard zhead"><h3>דוח אפס: כמה תכניס, כמה תוציא וכמה תרוויח</h3>
+        <p class="hint" style="margin:0">כל ההנחות (יחידות, מחירים, עלויות) נלקחות מצעד 2. כאן מזינים את מחיר הקרקע שאתה משלם בפועל, ומקבלים את התמונה המלאה.</p>
+        <div class="zland"><label class="fld"><span>מחיר הקרקע שלך</span><div class="in"><input type="number" data-k="ask" placeholder="לדוגמה 9000000"><em>₪</em></div></label>
+          <button class="btn" type="button" id="z-max">השתמש במחיר המקסימלי מצעד 2</button><button class="btn" type="button" id="z-edit">לעריכת ההנחות (צעד 2)</button></div></div>
+      <div id="dv-zero"></div>
+    </section>
     <section data-step="combo">
       <div class="dgrid">
         <div style="display:grid;gap:20px">
@@ -2196,14 +2222,62 @@ function devYield(){const el=$('#dv-yield');if(!el)return;const r=YieldEngine.ca
      ${rs.map((dr,i)=>`<tr><th><bdi dir="ltr">${dr>0?'+':''}${dr}%</bdi> · ${N(r.rent*(1+dr/100))}₪</th>${cs.map((dc,j)=>{const x=grid[i][j];return`<td class="n${dr===0&&dc===0?' base':''}" style="${shade(x)}">${x>0?(x/1e6).toFixed(2):'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
      <p class="hint" style="margin:8px 0 0">בנכס מניב, דמי השכירות קובעים כמעט הכול. לפני החלטה כדאי לבדוק עסקאות שכירות של מבנים דומים באותו אזור תעשייה.</p></div></div>`}
 
-function renderDev(){if(needCity(D.city)){ensureCity(D.city).then(ok=>{if(ok)renderDev()})}devArea();devLand();devCombo();devYield();devHub()}
+
+/* ================= ZERO REPORT (v20) ================= */
+function devZero(){const el=$('#dv-zero');if(!el)return;
+  if(!v(D.P)||!v(D.units)){el.innerHTML='<div class="dcard"><p style="margin:0">השלם קודם את צעד 2: מספר יחידות דיור ומחיר מכירה.</p></div>';return}
+  const r=DevEngine.residual(D),b=r,A=v(D.ask)>0?v(D.ask):Math.max(0,r.L),usingMax=!(v(D.ask)>0);
+  const vatF=b.vatF,grossRes=b.resRev*vatF,grossCom=b.commRev*vatF,vatAmt=grossRes+grossCom-b.rev;
+  const tax=A*r.t,landFin=A*(1+r.t)*r.rl,buildFin=r.C0*r.f;
+  const TC=A+tax+v(D.bett)+b.struct+b.parking+b.levies+b.soft+r.mkt+r.leg+landFin+buildFin;
+  const profit=b.rev-TC,pctC=TC?profit/TC:0,pctR=b.rev?profit/b.rev:0,u=v(D.units)||1;
+  const m=(v(D.mkt)+v(D.leg))/100,f=r.f,C0x=r.C0-r.mkt-r.leg,landAll=A*(1+r.t)*(1+r.rl);
+  const revBE=(landAll+C0x*(1+f))/(1-m*(1+f)),revT=(1+r.p)*(landAll+C0x*(1+f))/(1-m*(1+f)*(1+r.p));
+  const adj=D.basis==='reg2mkt'?1+v(D.areaAdj)/100:1,toP=rv=>Math.max(0,(rv-b.commRev))*vatF/(b.sell||1)*adj;
+  const pBE=toP(revBE),pT=toP(revT);
+  const row=(lab,val,how,cls='')=>`<tr class="${cls}"><td>${lab}${how?`<small>${how}</small>`:''}</td><td class="n">${money(val)}</td><td class="n">${money(val/u)}</td><td class="n pc">${b.rev?(val/b.rev*100).toFixed(1)+'%':'—'}</td></tr>`;
+  const sub=(lab,val,cls='zsub')=>`<tr class="${cls}"><td>${lab}</td><td class="n">${money(val)}</td><td class="n">${money(val/u)}</td><td class="n pc">${b.rev?(val/b.rev*100).toFixed(1)+'%':'—'}</td></tr>`;
+  const good=pctC>=r.p,mid=pctC>=r.p*.6;
+  el.innerHTML=`<div class="zgrid">
+   <div class="zk ${good?'ok':mid?'mid':'bad'}"><span>רווח יזמי</span><b class="n">${mil(profit)}</b><em>${dpct(pctC)} על העלויות · ${dpct(pctR)} מההכנסות</em></div>
+   <div class="zk"><span>הכנסות (ללא מע"מ)</span><b class="n">${mil(b.rev)}</b><em>${N(b.sell)} מ"ר למכירה · ${u} יח"ד</em></div>
+   <div class="zk"><span>עלויות כוללות</span><b class="n">${mil(TC)}</b><em>מתוכן קרקע ${mil(A)}${usingMax?' (המחיר המקסימלי)':''}</em></div>
+   <div class="zk"><span>מחיר איזון למ"ר</span><b class="n">${N(pBE)} ₪</b><em>ליעד רווח ${v(D.profit)}%: ${N(pT)} ₪ (כולל מע"מ)</em></div></div>
+   <div class="verdict ${good?'good':mid?'mid':'bad'}">${good?`הפרויקט עומד ביעד הרווח של ${v(D.profit)}% על העלויות.`:`הפרויקט לא עומד ביעד הרווח של ${v(D.profit)}%.`} מחיר המכירה שהזנת: ${N(v(D.P))} ₪ למ"ר. ${v(D.P)<pBE?'הוא נמוך ממחיר האיזון, כלומר הפרויקט מפסיד.':v(D.P)<pT?`חסרים כ-${N(pT-v(D.P))} ₪ למ"ר כדי להגיע ליעד.`:`יש מרווח של כ-${N(v(D.P)-pT)} ₪ למ"ר מעל המחיר הנדרש ליעד.`}</div>
+   <div class="dcard"><div class="scroll" style="max-height:none;border:0"><table class="ztable"><thead><tr><th>סעיף</th><th class="num">סכום</th><th class="num">לדירה</th><th class="num">מההכנסות</th></tr></thead><tbody>
+    <tr class="zsec"><td colspan="4">הכנסות</td></tr>
+    ${row('מכירת דירות, כולל מע"מ',grossRes,`${u} דירות × ${N(v(D.unitSize))} מ"ר × ${N(v(D.P))} ₪${adj>1?` ÷ ${adj.toFixed(2)} (התאמת שטח שיווקי)`:''}`)}
+    ${grossCom?row('מכירת מסחר, כולל מע"מ',grossCom,`${N(v(D.comm))} מ"ר × ${N(v(D.commP))} ₪`):''}
+    ${row('פחות מע"מ',-vatAmt,D.vatIncl?`${v(D.vat)}% שמועבר למדינה`:'המחירים הוזנו ללא מע"מ')}
+    ${sub('סה"כ הכנסות נטו',b.rev)}
+    <tr class="zsec"><td colspan="4">קרקע</td></tr>
+    ${row('מחיר הקרקע',A,usingMax?'לא הוזן מחיר: מוצג המחיר המקסימלי מצעד 2':'')}
+    ${row('מס רכישה',tax,`${v(D.tax)}% ממחיר הקרקע`)}
+    ${row('היטל השבחה',v(D.bett),v(D.bett)?'':'לא הוזן – כדאי לברר מול הוועדה המקומית')}
+    <tr class="zsec"><td colspan="4">בנייה</td></tr>
+    ${row('בנייה ישירה',b.struct,`${N(b.grossB)} מ"ר בנוי × ${N(v(D.cb))} ₪`)}
+    ${row('חניה',b.parking,`${N(v(D.units)*v(D.park))} חניות × ${N(v(D.cp))} ₪`)}
+    ${row('אגרות והיטלי פיתוח',b.levies,`${N(b.grossB)} מ"ר × ${N(v(D.lev))} ₪`)}
+    <tr class="zsec"><td colspan="4">עלויות נלוות</td></tr>
+    ${row('תכנון, פיקוח ובלתי צפוי',b.soft,`${v(D.plan)+v(D.sup)}% מהבנייה והחניה`)}
+    ${row('שיווק ומכירה',r.mkt,`${v(D.mkt)}% מההכנסות`)}
+    ${row('ערבויות, ביטוח ומשפטי',r.leg,`${v(D.leg)}% מההכנסות`)}
+    <tr class="zsec"><td colspan="4">מימון</td></tr>
+    ${row('ריבית על הקרקע',landFin,`${v(D.landRate)}% לשנה × ${v(D.years)} שנים`)}
+    ${row('מימון בנייה',buildFin,`${v(D.fin)}% מהעלויות בלי הקרקע`)}
+    ${sub('סה"כ עלויות',TC)}
+    ${sub('רווח יזמי',profit,'ztot '+(profit>=0?'pos':'neg'))}
+   </tbody></table></div>
+   <p class="hint" style="margin:8px 0 0">מחיר איזון: המחיר למ"ר (כולל מע"מ) שבו ההכנסות מכסות בדיוק את העלויות. הערכה ראשונית בלבד: לפני החלטה צריך דוח אפס של שמאי ותקציב מקבלן.</p></div>`}
+
+function renderDev(){if(needCity(D.city)){ensureCity(D.city).then(ok=>{if(ok)renderDev()})}devArea();devLand();devZero();devCombo();devYield();devHub()}
 let devT;function devSave(){clearTimeout(devT);devT=setTimeout(()=>LS.set('ms.dev',D),300)}
 function setStep(s){devStep=s;$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.step===s));$$('#devbody>section').forEach(x=>x.classList.toggle('on',x.dataset.step===s));LS.set('ms.devStep',s);if(typeof railSync==='function')railSync()}
 $$('.steps button').forEach(b=>b.onclick=()=>setStep(b.dataset.step));
 $('#dev').addEventListener('input',e=>{const i=e.target;
-  if(i.dataset.k){const k=i.dataset.k;D[k]=i.type==='checkbox'?i.checked:(i.type==='number'?(i.value===''?'':+i.value):i.value);devSave();
+  if(i.dataset.k){const k=i.dataset.k;D[k]=i.type==='checkbox'?i.checked:(i.type==='number'?(i.value===''?'':+i.value):i.value);devSave();$$('#dev [data-k="'+k+'"]').forEach(x=>{if(x!==i&&x.type!=='checkbox')x.value=i.value});
     if(k==='city'){$('#dl-dhood').innerHTML=opt([...new Set(S.deals.filter(r=>nrm(r.city)===nrm(D.city)).map(r=>r.hood).filter(Boolean))].sort())}
-    if(k==='city'||k==='hood')devArea();else if(k[0]==='y'&&k!=='years')devYield();else{devLand();devCombo()}}
+    if(k==='city'||k==='hood')devArea();else if(k[0]==='y'&&k!=='years')devYield();else{devLand();devZero();devCombo()}}
   else if(i.dataset.chk){D.checks[i.dataset.chk]=i.checked;devSave();devHub()}});
 $('#pj-save').onclick=async()=>{D.name=$('#pj-name').value.trim()||D.name||((D.hood||D.city||'פרויקט')+' '+fdate(Date.now()));D.id=D.id||'pr'+Date.now().toString(36);D.savedAt=Date.now();
   const cloud=await saveDoc('projects',D.id,clone(D));devSave();devFill();devHub();toast('הפרויקט נשמר'+(cloud?'':' בדפדפן זה'))};
@@ -2670,6 +2744,9 @@ const deckFromOrder=()=>deckData({...O.prop,type:O.type,kind:O.kind,price:O.pric
 const deckFromQuick=()=>{const q=readQ();return deckData({city:q.city,hood:q.hood,street:q.street,house:q.house,rooms:q.rooms,area:q.area})};
 
 $('#br-deck').onclick=async()=>{if(!O.prop.city){toast('הזן עיר ורחוב');return}await ensureCity(O.prop.city);openDeck(deckFromOrder())};
+
+$('#z-max').onclick=()=>{const r=DevEngine.residual(D);if(r.L>0){D.ask=Math.round(r.L/10000)*10000;devSave();devFill();devLand();devZero()}else toast('אין מחיר מקסימלי חיובי – בדוק את ההנחות בצעד 2')};
+$('#z-edit').onclick=()=>setStep('land');
 /* ================= SIDE RAIL ================= */
 function railSync(){const m=document.body.classList.contains('quickmode')?'quick':document.body.classList.contains('devmode')?'dev':document.body.classList.contains('brokermode')?'broker':'pro';
   $$('#rail [data-go]').forEach(b=>{const g=b.dataset.go,on=g===m||(m==='dev'&&g==='dev:'+devStep);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
