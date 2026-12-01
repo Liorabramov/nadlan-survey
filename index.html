@@ -564,6 +564,72 @@ body.signmode #rail,body.signmode #railBg,body.signmode .top,body.signmode #quic
 .pvbar{position:sticky;top:0;z-index:20;background:var(--cu);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-weight:600}
 .pvbar .btn{background:#fff;color:#23272b;border-color:#fff}
 .sgfoot{text-align:center}
+/* ===== v15: presentation ===== */
+body:not(.deckmode) #deck{display:none}
+body.deckmode{overflow:hidden}
+#deck{position:fixed;inset:0;z-index:200;background:#15171a;color:#1b1d1f;display:flex;flex-direction:column;outline:none;font-family:Heebo,Arial,sans-serif}
+.dstage{flex:1;display:grid;place-items:center;overflow:hidden;padding:12px;min-height:0}
+.slide{display:none;width:min(96vw,calc((100vh - 84px)*16/9));aspect-ratio:16/9;background:#f7f6f3;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0/.45);container-type:inline-size;font-size:1.45cqw;padding:3.6em 4.6em 3em;box-sizing:border-box;overflow:hidden;position:relative;border-top:.45em solid #b5653a;flex-direction:column;gap:.9em;line-height:1.45}
+.slide.on{display:flex}
+.slide .sk{color:#b5653a;font-weight:800;font-size:.95em;letter-spacing:.03em}
+.slide h2{font-size:2em;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
+.slide h3{font-size:1.1em;margin:0 0 .5em;font-weight:800}
+.slide.cover{background-color:#23272b;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(160deg,rgb(181 101 58/.22),transparent 55%);background-size:2.6em 2.6em,2.6em 2.6em,auto;color:#fff;justify-content:center}
+.cover h1{font-size:3.4em;margin:.15em 0;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.ck{color:#d0834f;font-weight:700;font-size:1.1em}
+.cs{font-size:1.35em;color:rgb(255 255 255/.82);margin:0}.cs b{color:#fff}
+.cfoot{position:absolute;inset-inline:4.6em;bottom:2.6em;display:flex;justify-content:space-between;align-items:end;gap:2em;flex-wrap:wrap}
+.dbr b{display:block;font-size:1.3em}.dbr span{color:rgb(255 255 255/.7);font-size:.95em}
+.ctoc{display:flex;flex-wrap:wrap;gap:.4em 1.2em;font-size:.88em;color:rgb(255 255 255/.75);max-width:62%;justify-content:flex-end}
+.ctoc i{font-style:normal;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:rgb(255 255 255/.12);margin-inline-end:.4em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;align-items:start;flex:1;min-height:0}
+.g2b{grid-template-columns:1.15fr 1fr}
+.kbox{background:#23272b;color:#f1f0ee;border-radius:.6em;padding:1.3em 1.5em;display:grid;gap:.35em}
+.kbox .kl{color:rgb(241 240 238/.7);font-size:.95em}
+.kv{font-size:3em;font-weight:800;color:#d0834f;line-height:1.1}
+.kr{font-size:1em}
+.kask{margin-top:.5em;padding:.5em .8em;border-radius:.4em;font-weight:700}.kask.ok{background:rgb(47 125 91/.35)}.kask.hi{background:rgb(155 44 44/.4)}.kask.lo{background:rgb(176 122 42/.4)}
+.pill{display:inline-flex;gap:.45em;align-items:center;border:2px solid currentColor;border-radius:99em;padding:.15em .9em;font-weight:800}.pill i{width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.pill.h{color:#2f7d5b}.pill.m{color:#b07a2a}.pill.l{color:#9b2c2c}
+.dl{list-style:none;padding:0;margin:.9em 0;display:grid;gap:.35em}
+.dl li::before{content:'';display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-inline-end:.5em;background:#8a8d91}
+.dl li.h::before{background:#2f7d5b}.dl li.m::before{background:#b07a2a}.dl li.l::before{background:#9b2c2c}
+.dfacts{margin:0;padding-inline-start:1.2em;display:grid;gap:.45em}.dfacts li::marker{color:#b5653a}.dfacts.dbig{font-size:1.12em}
+.dt2{width:100%;border-collapse:collapse;font-size:1em}.dt2 th{background:#ebeae6;text-align:start;padding:.45em .7em;font-weight:700}.dt2 td{padding:.5em .7em;border-bottom:1px solid #e2e2de}
+.dt2 tr.sel td{background:rgb(181 101 58/.13);font-weight:700}.dt2.sm{font-size:.92em}
+.tg{display:inline-block;background:rgb(181 101 58/.13);border-radius:.3em;padding:0 .4em;margin:.1em;font-size:.8em}
+.dmute{color:#686c71;font-size:.88em;margin:0}.dmute.dbig{font-size:1.1em}
+.dsvg{width:100%;height:auto;color:#1b1d1f;max-height:21em;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.kpi2{background:#fff;border:1px solid #e2e2de;border-radius:.6em;padding:.8em 1em;display:grid;gap:.15em}.kpi2 .kl{color:#686c71;font-size:.9em}.kv2{font-size:1.8em;font-weight:800;color:#a4552b;line-height:1.15}.kpi2 .kr{font-size:.82em;color:#686c71}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
+.ps{display:inline-block;border-radius:.3em;padding:.05em .5em;color:#fff;font-size:.85em;margin-inline-end:.5em;font-weight:700}.ps.ok{background:#2f7d5b}.ps.dep{background:#9b2c2c}.ps.prog{background:#b07a2a}.ps.rej{background:#8a8d91}
+.dlinks{display:flex;flex-wrap:wrap;gap:.5em 1.4em;margin:1em 0 0}.dlinks a{color:#a4552b;font-weight:700}
+.chkl{margin:0;padding-inline-start:1.3em;display:grid;gap:.45em}.chkl li::marker{color:#b5653a;font-weight:800}
+.dmap{flex:1;min-height:0}.dmap svg{max-height:22em;width:100%}.dmap .lg{font-size:.8em}
+.disc{position:absolute;bottom:2.6em;inset-inline:4.6em;font-size:.85em;color:rgb(255 255 255/.6);margin:0}
+.dctl{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#1d2024;color:#f1f0ee;font-size:15px}.dctl .sp{flex:1}
+.dctl .btn{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.2);color:#fff}.dctl .btn.pri{background:#b5653a;border-color:#b5653a}
+#dcount{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.dsh{position:fixed;bottom:64px;inset-inline:16px;max-width:760px;margin-inline:auto;background:#fff;border-radius:10px;padding:10px;display:flex;gap:8px;box-shadow:0 10px 30px rgb(0 0 0/.4);z-index:210}.dsh input{flex:1;direction:ltr;font-size:13px;min-height:36px}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+ #deck{overflow-y:auto;display:block}
+ .dstage{display:grid;gap:14px;place-items:stretch;overflow:visible;padding:12px 10px 80px}
+ .slide,.slide.on{display:flex;width:100%;aspect-ratio:auto;font-size:14px;padding:22px 18px 24px;min-height:auto}
+ .cfoot,.disc{position:static;margin-top:1.4em}
+ .g2,.g2b{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
+ .dctl{position:fixed;bottom:0;inset-inline:0}.dctl [data-dk=prev],.dctl [data-dk=next],.dctl [data-dk=full],#dcount{display:none}
+ .cover h1{font-size:2.2em}.ctoc{max-width:none;justify-content:flex-start}.dt2{font-size:.85em}.dt2 td,.dt2 th{padding:.4em .35em}
+}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html.deckprint body>*:not(#deck){display:none!important}
+ html.deckprint body{padding:0!important;background:#fff;overflow:visible}
+ html.deckprint #deck{position:static;display:block;background:#fff}
+ html.deckprint .dctl,html.deckprint #dshare{display:none!important}
+ html.deckprint .dstage{display:block;padding:0;overflow:visible}
+ html.deckprint .slide{display:flex!important;width:297mm;height:209mm;aspect-ratio:auto;border-radius:0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:1.45cqw;margin:0}
+}
 </style>
 </head>
 <body class="quickmode">
@@ -701,7 +767,7 @@ body.signmode #rail,body.signmode #railBg,body.signmode .top,body.signmode #quic
             <label class="fld" style="max-width:320px"><span>טלפון הלקוח, לשליחה בוואטסאפ (לא חובה)</span><input type="tel" data-o="clientPhone" placeholder="050-0000000"><small>לא נכנס לקישור. רק פותח את השיחה הנכונה.</small></label>
           </div>
           <div id="br-issues"></div>
-          <div class="bracts"><button class="btn pri lg" type="button" id="br-make">צור קישור לחתימה</button><button class="btn lg" type="button" id="br-prev">תצוגת לקוח</button><button class="btn lg" type="button" id="br-save">שמור</button><button class="btn lg" type="button" id="br-new">הזמנה חדשה</button></div>
+          <div class="bracts"><button class="btn pri lg" type="button" id="br-make">צור קישור לחתימה</button><button class="btn lg" type="button" id="br-deck">צור מצגת</button><button class="btn lg" type="button" id="br-prev">תצוגת לקוח</button><button class="btn lg" type="button" id="br-save">שמור</button><button class="btn lg" type="button" id="br-new">הזמנה חדשה</button></div>
           <div id="br-link"></div>
         </div>
         <div class="dres" id="br-cma"></div>
@@ -731,6 +797,7 @@ body.signmode #rail,body.signmode #railBg,body.signmode .top,body.signmode #quic
   </div>
 </section>
 <section id="sign" aria-live="polite"></section>
+<section id="deck" tabindex="-1" aria-label="מצגת"></section>
 <section id="dev">
   <div class="devhero bp">
     <h2>מצב יזם – קרקע וקומבינציה</h2>
@@ -1718,7 +1785,7 @@ $('#qNear').onclick=()=>{const b=$('#qNear');
     {enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
 
 /* ================= BOTTOM LINE CARD (v13) ================= */
-const milR=(a,b)=>a>=1e6&&b>=1e6?`${(a/1e6).toFixed(2)}–${(b/1e6).toFixed(2)} מיליון ₪`:`${mil(a)} – ${mil(b)}`;
+const milR=(a,b)=>a>=1e6&&b>=1e6?`⁦${(a/1e6).toFixed(2)}–${(b/1e6).toFixed(2)}⁩ מיליון ₪`:`⁦${mil(a)} – ${mil(b)}⁩`;
 const wq=(a,p)=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x.v-y.v),W=s.reduce((m,x)=>m+x.w,0);let c=0;for(const x of s){c+=x.w;if(c>=p*W)return x.v}return s[s.length-1].v};
 const ago=m=>m<1?'החודש':m<1.5?'לפני חודש':m<12?`לפני ${Math.round(m)} חודשים`:m<18?'לפני שנה':`לפני ${(m/12).toFixed(1).replace('.0','')} שנים`;
 function bottomLine(R,q,place,rl){
@@ -1753,7 +1820,7 @@ function bottomLine(R,q,place,rl){
   const where=q.lat!=null?'סביבך':(q.street?'ברחוב '+q.street:q.hood?'ב'+q.hood.replace(/^שכונת\s+/,'שכונת '):'ב'+q.city);
   const what=q.rooms!=null?`דירת ${q.rooms>=6?'6+':q.rooms} חדרים`:'דירה';
   const say=q.area?`${what} של ${N(q.area)} מ"ר ${esc(where)} שווה כנראה <span class="n">${milR(lo*q.area,hi*q.area)}</span>.`
-                 :`${what} ${esc(where)} נמכרת כנראה ב-<span class="n">${N(lo)}–${N(hi)}</span> ₪ למ"ר.`;
+                 :`${what} ${esc(where)} נמכרת כנראה ב-<span class="n">⁦${N(lo)}–${N(hi)}⁩</span> ₪ למ"ר.`;
   if(q.rooms!=null&&nSet<3)cmp.unshift(`<b>כמעט אין עסקאות של ${what.replace('דירת ','דירות ')} כאן</b>, ולכן ההערכה נשענת על דירות בגודל אחר. כדאי להרחיב רדיוס או לבחור "הכול"`);
   const facts=[...cmp,yoyTxt,`ההערכה מבוססת על ${comps.length} העסקאות הדומות ביותר${q.idx&&R.IX?', במחירים מותאמים להיום':''}`];
   if(!q.area)facts.splice(facts.length-1,0,'הוסף שטח (למשל "110 מ״ר") כדי לקבל שווי בשקלים');
@@ -1770,7 +1837,7 @@ function bottomLine(R,q,place,rl){
     <div class="scroll" style="max-height:none"><table class="qtable"><caption class="sr">העסקאות שעליהן נשענת ההערכה</caption><thead><tr><th>כתובת</th><th>תאריך</th><th class="num">חד׳</th><th class="num">מ"ר</th><th class="num">מחיר</th><th class="num">₪/מ"ר</th><th>למה דומה</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="hint" style="margin:8px 0 0">המערכת מדרגת כל עסקה לפי קרבה במספר החדרים, בשטח, בזמן ובמיקום. ההערכה היא חציון משוקלל: לעסקאות הדומות יותר יש משקל גבוה יותר.</p></details>
    <p class="ponly hint">הופק ב${esc(document.title||'סקר שוק')} · ${fdate(Date.now())} · מקור: עסקאות שדווחו לרשות המסים. ההערכה סטטיסטית ואינה שומה.</p>
-   <div class="acts"><button class="btn pri" type="button" data-bl="pdf">שמור כ-PDF</button><button class="btn" type="button" data-bl="copy">העתק סיכום</button></div>
+   <div class="acts"><button class="btn pri" type="button" data-bl="pdf">שמור כ-PDF</button><button class="btn" type="button" data-bl="copy">העתק סיכום</button><button class="btn" type="button" data-bl="deck">צור מצגת</button></div>
   </section>`;
   const data={place,rl,ov,ovTxt,pp,lo,hi,area:q.area||null,medPrice,ref:R.ref,n:comps.length,nSet,yoy,
     say:say.replace(/<[^>]+>/g,''),facts:facts.map(f=>f.replace(/<[^>]+>/g,'')),
@@ -1778,6 +1845,7 @@ function bottomLine(R,q,place,rl){
     comps:top5.map(c=>({addr:(c.r.street&&c.r.street!=='לא צוין'?c.r.street+' '+(c.r.houseNo||''):c.r.hood||'').trim(),date:c.r.date,rooms:c.r.rooms,area:c.r.area,price:c.r.price,ppsqm:Math.round(c.r.ppsqm),tags:c.tags}))};
   return{html,plain,pp,lo,hi,ov,data}}
 async function blAct(a){
+  if(a==='deck'){openDeck(deckFromQuick());return}
   if(a==='copy'){try{await navigator.clipboard.writeText(S.bl.plain);toast('הסיכום הועתק. אפשר להדביק בוואטסאפ או במייל')}catch(e){toast('ההעתקה נחסמה בתצוגה זו')}}
   if(a==='pdf'){const d=$('#bl details.why'),was=d&&d.open;if(d)d.open=true;document.documentElement.classList.add('printcard');
     const end=()=>{document.documentElement.classList.remove('printcard');if(d)d.open=was;window.removeEventListener('afterprint',end)};
@@ -2326,6 +2394,130 @@ function buildPdf(pages,meta){const enc=new TextEncoder(),parts=[],offs=[];let l
   push(x+`trailer\n<< /Size ${infoId+1} /Root 1 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   const out=new Uint8Array(len);let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length});return out}
 
+/* ================= PRESENTATION (v15): property + area + developer view ================= */
+function inferHood(city,street){if(!street)return'';const c=norm(city),st=norm(street),g={};
+  S.deals.forEach(r=>{if(norm(r.city)===c&&r.hood&&norm(r.street).includes(st))g[r.hood]=(g[r.hood]||0)+1});
+  const k=Object.keys(g).sort((a,b)=>g[b]-g[a]);return k[0]||''}
+function deckData(src){
+  const city=src.city;if(!city)return{err:'חסרה עיר'};
+  const hood=src.hood||inferHood(city,src.street);
+  const q={city,hood,street:src.street||'',house:src.house||'',rooms:src.rooms?Math.min(6,Math.round(+src.rooms*2)/2):null,area:+src.area||null,radius:0,idx:false};
+  const k=city+' | '+(hood||'כל העיר'),sp=S.profiles[profId(k)],P=sp?sp:{...clone(DEF),manual:{}};
+  const R=QEngine.run(S.deals,S.listings,q,P);if(R.empty)return{err:`אין במערכת עסקאות ל${city}`};
+  const place=[[q.street,q.house].filter(Boolean).join(' '),hood,city].filter(Boolean).join(', ');
+  const rl=q.rooms==null?'כל הדירות':(q.rooms>=6?'6 חדרים ומעלה':q.rooms+' חדרים');
+  const B=bottomLine(R,q,place,rl);
+  const pick=s=>s&&s.n?{n:s.n,mean:Math.round(s.mean),med:Math.round(s.med),medPrice:Math.round(s.medPrice||0),last:s.last}:null;
+  const DA=DevEngine.area(S.deals,city,hood),DC=hood?DevEngine.area(S.deals,city,''):null;
+  const dv=a=>a?{n:a.n,nNew:a.nNew,newMed:a.newMed?Math.round(a.newMed):null,oldMed:a.oldMed?Math.round(a.oldMed):null,premium:a.premium,yoy:a.yoy,last12:a.last12,prev12:a.prev12,newSize:a.newSize?Math.round(a.newSize):null,mixNew:a.mixNew,
+    mix:(a.mix||[]).map(m=>({k:m.k,share:m.share,size:Math.round(m.size||0),price:Math.round(m.price||0),pp:Math.round(m.pp||0)}))}:null;
+  const off=(R.mbb?plansIn(R.mbb):[]).map(p=>({num:p.num,name:p.name,status:p.status,cls:statusClass(p.status),units:p.units,area:p.area,url:p.url,type:p.type}))
+    .sort((a,b)=>({dep:0,ok:1,prog:2,rej:3}[a.cls]-{dep:0,ok:1,prog:2,rej:3}[b.cls])||(b.units||0)-(a.units||0)).slice(0,8);
+  let map='';if(R.xyN){map=mapSVG(R.H,R.mbb?plansIn(R.mbb):[],null,0);if(map.length>60000)map=''}
+  const gq=src.gush&&src.helka?`גוש ${src.gush} חלקה ${src.helka}`:place;
+  return{v:1,created:Date.now(),type:src.type||'sale',kind:src.kind||'דירה',price:+src.price||null,
+    prop:{city,hood,street:q.street,house:q.house,floor:src.floor||'',rooms:q.rooms,area:q.area,gush:src.gush||'',helka:src.helka||'',sub:src.sub||'',notes:src.notes||''},
+    br:BR.name?{name:BR.name,office:BR.office,license:BR.license,phone:BR.phone,email:BR.email}:null,
+    place,rl,ref:R.ref,bl:B?B.data:null,lv:{street:pick(R.lv.street),hood:hood?pick(R.lv.hood):null,hoodAll:hood?pick(R.lv.hoodAll):null,city:pick(R.lv.city)},
+    byRooms:R.byRooms.map(b=>({k:b.k,n:b.n,mean:Math.round(b.mean),medPrice:Math.round(b.medPrice)})),trend:R.trend.map(t=>({label:t.label,med:Math.round(t.med),n:t.n})),
+    dev:dv(DA),devCity:dv(DC),plans:off,uplans:(R.plans||[]).slice(0,8).map(p=>({scope:p.scope,value:p.value,landUse:p.landUse,type:p.type,status:p.status,plan:p.plan})),
+    renew:R.renew?{a:Math.round(R.renew.a),b:Math.round(R.renew.b),na:R.renew.na,nb:R.renew.nb}:null,map,gq}}
+
+/* ---------- slide builders ---------- */
+const pc=v=>v==null||!isFinite(v)?'—':(v>0?'+':'')+(v*100).toFixed(1)+'%';
+function svgBars(items,unit){const mx=Math.max(...items.map(i=>i.v||0),1),W=900,bh=64,gap=26,H=items.length*(bh+gap);
+  return`<svg viewBox="0 0 ${W} ${H}" class="dsvg" style="direction:ltr" role="img" aria-label="השוואת מחיר למ&quot;ר">${items.map((it,i)=>{const w=Math.max(6,(it.v||0)/mx*(W-430)),y=i*(bh+gap);
+    return`<text x="${W}" y="${y+40}" text-anchor="end" font-size="30" font-weight="700" fill="currentColor">${esc(it.l)}</text>
+    <rect x="${W-250-w}" y="${y+6}" width="${w}" height="${bh-12}" rx="6" fill="${it.sel?'#b5653a':'#4a5157'}"/>
+    <text x="${W-262-w}" y="${y+42}" text-anchor="end" font-size="28" font-weight="800" fill="currentColor">${it.v?N(it.v)+' '+unit:'—'}</text>`}).join('')}</svg>`}
+function svgTrend(tr){if(tr.length<2)return'<p class="dmute">אין מספיק תקופות לגרף מגמה.</p>';const W=1000,H=420,L=70,Rr=20,T=30,Bm=90;
+  const v=tr.map(t=>t.med),mn=Math.min(...v)*.92,mx=Math.max(...v)*1.04,X=i=>W-Rr-(i*(W-L-Rr)/(tr.length-1)),Y=x=>T+(mx-x)/(mx-mn)*(H-T-Bm);
+  const pts=tr.map((t,i)=>`${X(i).toFixed(1)},${Y(t.med).toFixed(1)}`).join(' ');
+  return`<svg viewBox="0 0 ${W} ${H}" class="dsvg" style="direction:ltr" role="img" aria-label="מגמת חציון מחיר למ&quot;ר">
+   ${[0,.5,1].map(f=>{const val=mn+(mx-mn)*f;return`<line x1="${L}" x2="${W-Rr}" y1="${Y(val)}" y2="${Y(val)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-8}" y="${Y(val)+8}" text-anchor="end" font-size="22" fill="currentColor" fill-opacity=".6">${N(val/1000)}K</text>`}).join('')}
+   <polyline points="${pts}" fill="none" stroke="#b5653a" stroke-width="6" stroke-linejoin="round"/>
+   ${tr.map((t,i)=>`<circle cx="${X(i)}" cy="${Y(t.med)}" r="${i===tr.length-1?11:7}" fill="${i===tr.length-1?'#b5653a':'#fff'}" stroke="#b5653a" stroke-width="4"/>
+     <text x="${X(i)}" y="${Y(t.med)-20}" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${N(t.med/1000)}K</text>
+     <text x="${X(i)}" y="${H-52}" text-anchor="middle" font-size="20" fill="currentColor" fill-opacity=".75">${esc(t.label.replace(/ (\d{4})$/,''))}</text>
+     <text x="${X(i)}" y="${H-24}" text-anchor="middle" font-size="20" fill="currentColor" fill-opacity=".75">${esc((t.label.match(/\d{4}$/)||[''])[0])} · ${t.n}</text>`).join('')}</svg>`}
+function deckSlides(D){const p=D.prop,c=D.bl,sl=[],T=D.type==='sale'?'למכירה':'להשכרה';
+  const addr=p.street?[[p.street,p.house].filter(Boolean).join(' '),p.city].filter(Boolean).join(', '):D.place;
+  const facts=[p.rooms!=null&&`${p.rooms>=6?'6+':p.rooms} חדרים`,p.area&&`${N(p.area)} מ"ר`,p.floor&&`קומה ${p.floor}`,D.kind].filter(Boolean).join(' · ');
+  const brLine=D.br?`<div class="dbr"><b>${esc(D.br.name)}</b>${D.br.office?' · '+esc(D.br.office):''}<span>מתווך מורשה${D.br.license?', רישיון '+esc(D.br.license):''}${D.br.phone?' · '+esc(D.br.phone):''}</span></div>`:'';
+  /* 1 cover */
+  sl.push(`<section class="slide cover"><div class="ck">סקירת נכס ואזור · ${dmy(D.created)}</div><h1>${esc(addr)}</h1><p class="cs">${esc(facts)}${D.price?` · <b>${D.type==='sale'?'מחיר מבוקש':'שכ"ד מבוקש'} ${ils(D.price)}</b>`:''}</p>
+    <div class="cfoot">${brLine}<div class="ctoc">${['שווי ומחיר','עסקאות דומות','האזור במספרים','מגמת מחירים','זווית יזמית','תכנון בסביבה'].map((x,i)=>`<span><i>${i+1}</i>${x}</span>`).join('')}</div></div></section>`);
+  /* 2 bottom line */
+  if(c){const ask=D.type==='sale'&&D.price&&c.area?D.price/(c.pp*c.area)-1:null,inR=ask!=null&&D.price>=c.lo*c.area&&D.price<=c.hi*c.area;
+    sl.push(`<section class="slide"><div class="sk">שווי ומחיר</div><h2>${esc(c.say)}</h2><div class="g2">
+      <div class="kbox"><span class="kl">${c.area?'שווי מוערך · '+N(c.area)+' מ"ר':'מחיר מוערך למ"ר'}</span><span class="kv">${c.area?mil(c.pp*c.area):N(c.pp)+' ₪'}</span>
+        <span class="kr">טווח סביר: ${c.area?milR(c.lo*c.area,c.hi*c.area):'<bdi dir="ltr">'+N(c.lo)+' – '+N(c.hi)+'</bdi> ₪'}</span>${c.area?`<span class="kr">≈ ${N(c.pp)} ₪ למ"ר</span>`:''}
+        ${ask!=null?`<span class="kask ${inR?'ok':ask>0?'hi':'lo'}">המחיר המבוקש ${inR?'בתוך הטווח':(ask>0?'גבוה':'נמוך')+' ב-'+Math.abs(ask*100).toFixed(1)+'% מההערכה'}</span>`:''}</div>
+      <div><div class="pill ${c.ov}"><i></i>${esc(c.ovTxt)}</div><ul class="dl">${c.lights.map(l=>`<li class="${l.lv}"><b>${l.t}:</b> ${esc(l.d)}</li>`).join('')}</ul><ul class="dfacts">${c.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div></section>`);
+  /* 3 comps */
+    sl.push(`<section class="slide"><div class="sk">עסקאות דומות</div><h2>חמש העסקאות הדומות ביותר לנכס</h2>
+      <table class="dt2"><thead><tr><th>כתובת</th><th>תאריך</th><th>חד׳</th><th>מ"ר</th><th>מחיר</th><th>₪/מ"ר</th><th>למה דומה</th></tr></thead><tbody>${c.comps.map(r=>`<tr><td>${esc(r.addr||'—')}</td><td>${dmy(r.date)}</td><td>${r.rooms??'?'}</td><td>${N(r.area)}</td><td>${mil(r.price)}</td><td><b>${N(r.ppsqm)}</b></td><td>${(r.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</td></tr>`).join('')}</tbody></table>
+      <p class="dmute">מקור: עסקאות שדווחו לרשות המסים, נכון ל-${dmy(D.ref)}. ההערכה היא חציון משוקלל: לעסקאות הדומות יותר יש משקל גבוה יותר.</p></section>`)}
+  /* 4 area numbers */
+  {const L=D.lv,items=[];if(L.street)items.push({l:'ברחוב '+p.street,v:L.street.med});if(L.hood)items.push({l:'ב'+p.hood,v:L.hood.med,sel:true});if(L.city)items.push({l:'בכל '+p.city,v:L.city.med,sel:!L.hood});
+   sl.push(`<section class="slide"><div class="sk">האזור במספרים</div><h2>חציון מחיר למ"ר · ${esc(D.rl)}</h2><div class="g2 g2b">
+     <div>${svgBars(items,'₪')}<p class="dmute">${[L.street&&`רחוב: ${L.street.n} עסקאות`,L.hood&&`שכונה: ${L.hood.n}`,L.city&&`עיר: ${L.city.n}`].filter(Boolean).join(' · ')}</p></div>
+     <div><h3>לפי מספר חדרים ${p.hood?'ב'+esc(p.hood):'בעיר'}</h3><table class="dt2 sm"><thead><tr><th>חדרים</th><th>עסקאות</th><th>ממוצע ₪/מ"ר</th><th>מחיר חציוני</th></tr></thead><tbody>${D.byRooms.map(b=>`<tr class="${p.rooms!=null&&(p.rooms>=6?b.k>=6:b.k===p.rooms)?'sel':''}"><td>${b.k>=6?'6+':b.k}</td><td>${b.n}</td><td>${N(b.mean)}</td><td>${mil(b.medPrice)}</td></tr>`).join('')}</tbody></table></div></div></section>`)}
+  /* 5 trend */
+  sl.push(`<section class="slide"><div class="sk">מגמת מחירים</div><h2>חציון מחיר למ"ר ${p.hood?'ב'+esc(p.hood):'ב'+esc(p.city)}, לפי חצי שנה</h2>${svgTrend(D.trend)}
+    <p class="dmute">${c&&c.yoy!=null?`שינוי בשנה האחרונה מול השנה שלפניה: <b>${pc(c.yoy)}</b>. `:''}המספר בתחתית: כמות העסקאות בכל תקופה. תקופה עם מעט עסקאות פחות אמינה.</p></section>`);
+  /* 6 map */
+  if(D.map)sl.push(`<section class="slide"><div class="sk">מפה</div><h2>עסקאות ותכניות באזור</h2><div class="dmap">${D.map}</div></section>`);
+  /* 7 developer */
+  {const d=D.dev,dc=D.devCity;const k=(l,v,s)=>`<div class="kpi2"><span class="kl">${l}</span><span class="kv2">${v}</span>${s?`<span class="kr">${s}</span>`:''}</div>`;
+   const notes=[];if(d&&d.premium!=null)notes.push(d.premium>=.15?`פער של ${(d.premium*100).toFixed(0)}% בין חדש ליד שנייה – מרווח שיכול לתמוך בכדאיות של בנייה חדשה או התחדשות עירונית.`:d.premium>=.05?`פער מתון של ${(d.premium*100).toFixed(0)}% בין חדש ליד שנייה. כדאיות פרויקט תלויה בעיקר בזכויות ובעלויות.`:`פער נמוך בין חדש ליד שנייה (${(d.premium*100).toFixed(0)}%). קשה יותר להצדיק פרויקט חדש רק על בסיס מחיר.`);
+   if(d&&d.yoy!=null)notes.push(`מחירי האזור ${d.yoy>=0?'עלו':'ירדו'} ב-${Math.abs(d.yoy*100).toFixed(1)}% בשנה האחרונה.`);
+   if(d&&d.last12!=null&&d.prev12)notes.push(`נפח עסקאות: ${d.last12} בשנה האחרונה מול ${d.prev12} בשנה שלפניה (${pc(d.last12/d.prev12-1)}).`);
+   if(D.renew)notes.push(`דירות בתחום התחדשות עירונית נמכרו בחציון ${N(D.renew.a)} ₪/מ"ר, מול ${N(D.renew.b)} בשאר האזור (${pc(D.renew.a/D.renew.b-1)}).`);
+   if(!notes.length)notes.push('אין מספיק עסקאות בבנייה חדשה באזור כדי למדוד פרמיה. כדאי להשוות לשכונות סמוכות.');
+   sl.push(`<section class="slide"><div class="sk">זווית יזמית</div><h2>מה השוק אומר על פוטנציאל לבנייה חדשה</h2>
+    <div class="kpis">${k('חציון בבנייה חדשה',d&&d.newMed?N(d.newMed)+' ₪/מ"ר':'—',d?`${d.nNew} עסקאות, 3 שנים`:'')}${k('חציון יד שנייה',d&&d.oldMed?N(d.oldMed)+' ₪/מ"ר':'—')}${k('פרמיית חדש',d&&d.premium!=null?pc(d.premium):'—',dc&&dc.premium!=null?`בכל ${esc(p.city)}: ${pc(dc.premium)}`:'')}${k('שינוי שנתי',d&&d.yoy!=null?pc(d.yoy):'—',dc&&dc.yoy!=null?`בכל ${esc(p.city)}: ${pc(dc.yoy)}`:'')}</div>
+    <div class="g2 g2b"><ul class="dfacts dbig">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+     ${d&&d.mix.length?`<div><h3>${d.mixNew?'תמהיל הדירות שנמכרו בבנייה חדשה':'תמהיל הדירות שנמכרו'}</h3><table class="dt2 sm"><thead><tr><th>חדרים</th><th>נתח</th><th>שטח חציוני</th><th>מחיר חציוני</th></tr></thead><tbody>${d.mix.map(m=>`<tr><td>${m.k>=6?'6+':m.k}</td><td>${Math.round(m.share*100)}%</td><td>${N(m.size)} מ"ר</td><td>${mil(m.price)}</td></tr>`).join('')}</tbody></table></div>`:''}</div></section>`)}
+  /* 8 planning */
+  {const P=D.plans,U=D.uplans;const ST={ok:'מאושרת',dep:'הופקדה',prog:'בהכנה / בדיון',rej:'נדחתה'};
+   sl.push(`<section class="slide"><div class="sk">תכנון בסביבה</div><h2>תכניות ובדיקות לפני החלטה</h2><div class="g2 g2b"><div>
+    ${P.length?`<ul class="plist">${P.map(x=>`<li><span class="ps ${x.cls}">${ST[x.cls]}</span><b>${esc(x.num||'')}</b> ${esc(x.name||'')}${x.units?` · ${N(x.units)} יח"ד`:''}${x.area?` · ${x.area} דונם`:''}</li>`).join('')}</ul>`
+      :U.length?`<ul class="plist">${U.map(x=>`<li><span class="ps prog">${esc(x.status||'')}</span>${esc(x.scope==='street'?'רחוב '+x.value:'גוש '+x.value)} · ${esc(x.landUse||'')} ${x.plan?'· תכנית '+esc(x.plan):''}</li>`).join('')}</ul>`
+      :`<p class="dmute dbig">לא יובאו למערכת תכניות לאזור הזה. את התכניות החלות והמתוכננות בודקים ב-XPLAN ובמבא"ת${D.gq?' לפי '+esc(D.gq):''}.</p>`}
+    <p class="dlinks"><a href="${IPLAN.xplan}" target="_blank" rel="noopener">XPLAN – ייעודי קרקע ותכניות</a><a href="${esc(IPLAN.mavat)}" target="_blank" rel="noopener">מבא"ת – מסמכי תכניות</a><a href="${esc(gmUrl(D.gq||D.place))}" target="_blank" rel="noopener">GovMap – גוש, חלקה ושכבות</a></p></div>
+    <div><h3>בדיקות מומלצות</h3><ol class="chkl"><li>התכנית החלה על המגרש: ייעוד, זכויות בנייה ויחידות דיור – והאם יש זכויות לא מנוצלות.</li><li>תכניות בהכנה או בהפקדה בסביבה, ותכניות התחדשות עירונית ברחוב.</li><li>נסח טאבו: בעלים, שעבודים והערות אזהרה.</li><li>היטל השבחה צפוי מול הוועדה המקומית.</li><li>מגבלות: שימור, הפקעות, קווי תשתית.</li></ol></div></div></section>`)}
+  /* 9 closing */
+  sl.push(`<section class="slide cover end"><div class="ck">לשיחה ולסיור בנכס</div><h1>${D.br?esc(D.br.name):'תודה'}</h1>${D.br?`<p class="cs">${[D.br.office,D.br.license&&'רישיון תיווך '+D.br.license,D.br.phone,D.br.email].filter(Boolean).map(esc).join(' · ')}</p>`:''}
+    <p class="disc">הנתונים מבוססים על עסקאות שדווחו לרשות המסים ועל מידע תכנוני ציבורי, נכון ל-${dmy(D.ref)}. ההערכות סטטיסטיות ואינן שומת מקרקעין, חוות דעת תכנונית או ייעוץ משפטי.</p></section>`);
+  return sl}
+
+/* ---------- viewer ---------- */
+let DK=null;
+function openDeck(D,opt={}){if(D.err){toast(D.err);return}DK={D,opt,i:0};const sl=deckSlides(D);DK.n=sl.length;
+  const el=$('#deck');document.body.classList.add('deckmode');
+  el.innerHTML=`<div class="dstage" id="dstage">${sl.join('')}</div>
+   <div class="dctl" role="toolbar" aria-label="ניווט במצגת"><button type="button" class="btn sm" data-dk="prev" aria-label="שקופית קודמת">→</button><span id="dcount" aria-live="polite"></span><button type="button" class="btn sm" data-dk="next" aria-label="שקופית הבאה">←</button>
+    <span class="sp"></span><button type="button" class="btn sm" data-dk="full">מסך מלא</button><button type="button" class="btn sm" data-dk="pdf">שמור PDF</button>${opt.link?'':`<button type="button" class="btn sm pri" data-dk="share">שלח ללקוח</button><button type="button" class="btn sm" data-dk="close">סגור</button>`}</div><div id="dshare"></div>`;
+  deckGo(0);el.focus()}
+function deckGo(i){if(!DK)return;DK.i=Math.max(0,Math.min(DK.n-1,i));$$('#dstage .slide').forEach((s,k)=>s.classList.toggle('on',k===DK.i));$('#dcount').textContent=`${DK.i+1} / ${DK.n}`}
+function closeDeck(){document.body.classList.remove('deckmode');$('#deck').innerHTML='';DK=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(location.hash.startsWith('#deck='))history.replaceState(null,'',location.pathname+location.search)}
+$('#deck').addEventListener('click',async e=>{const b=e.target.closest('[data-dk]');if(!b)return;const a=b.dataset.dk;
+  if(a==='next')deckGo(DK.i+1);else if(a==='prev')deckGo(DK.i-1);else if(a==='close')closeDeck();
+  else if(a==='full'){try{document.fullscreenElement?await document.exitFullscreen():await $('#deck').requestFullscreen()}catch(err){toast('מסך מלא לא זמין בתצוגה זו')}}
+  else if(a==='pdf'){document.documentElement.classList.add('deckprint');const end=()=>{document.documentElement.classList.remove('deckprint');window.removeEventListener('afterprint',end)};window.addEventListener('afterprint',end);try{window.print()}catch(err){end();toast('ההדפסה חסומה בתצוגה זו')}setTimeout(end,60000)}
+  else if(a==='share'){const url=siteUrl()+'#deck='+await pack(DK.D);const ph=String(O&&O.clientPhone||'').replace(/\D/g,'').replace(/^0/,'972');
+    const msg=`שלום, הכנתי עבורך סקירה של הנכס ב${DK.D.place} והאזור: שווי, עסקאות דומות, מגמות ותכנון.${DK.D.br?'\n'+DK.D.br.name:''}`;
+    $('#dshare').innerHTML=`<div class="dsh"><input readonly value="${esc(url)}" aria-label="קישור למצגת" onclick="this.select()"><a class="btn sm pri" target="_blank" rel="noopener" href="https://wa.me/${ph.length>=11?ph:''}?text=${encodeURIComponent(msg+'\n'+url)}">וואטסאפ</a><button class="btn sm" type="button" id="dcopy">העתק</button><button class="btn sm" type="button" id="dshx" aria-label="סגור">×</button></div>`;
+    $('#dcopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('הקישור הועתק')}catch(err){toast('סמן והעתק ידנית')}};$('#dshx').onclick=()=>$('#dshare').innerHTML=''}});
+document.addEventListener('keydown',e=>{if(!DK||e.target.closest&&e.target.closest('input,textarea,select'))return;
+  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();deckGo(DK.i+1)}else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();deckGo(DK.i-1)}
+  else if(e.key==='Home')deckGo(0);else if(e.key==='End')deckGo(DK.n-1);else if(e.key==='Escape'&&!document.fullscreenElement&&!DK.opt.link)closeDeck()});
+{let x0=null;$('#deck').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('#deck').addEventListener('touchend',e=>{if(x0==null||!DK)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)deckGo(DK.i+(dx>0?1:-1));x0=null})}
+const deckFromOrder=()=>deckData({...O.prop,type:O.type,kind:O.kind,price:O.price});
+const deckFromQuick=()=>{const q=readQ();return deckData({city:q.city,hood:q.hood,street:q.street,house:q.house,rooms:q.rooms,area:q.area})};
+
+$('#br-deck').onclick=()=>{if(!O.prop.city){toast('הזן עיר ורחוב');return}openDeck(deckFromOrder())};
 /* ================= SIDE RAIL ================= */
 function railSync(){const m=document.body.classList.contains('quickmode')?'quick':document.body.classList.contains('devmode')?'dev':document.body.classList.contains('brokermode')?'broker':'pro';
   $$('#rail [data-go]').forEach(b=>{const g=b.dataset.go,on=g===m||(m==='dev'&&g==='dev:'+devStep);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
@@ -2358,6 +2550,7 @@ compute();renderTemplates();renderSrc();
  setMode(['pro','dev','broker'].includes(LS.get('ms.mode'))?LS.get('ms.mode'):'quick')}
 const openSignHash=()=>{if(location.hash.startsWith('#sign='))unpack(location.hash.slice(6)).then(p=>renderSign(p)).catch(()=>{document.body.classList.add('signmode');$('#sign').innerHTML='<div class="sgw sgbody"><div class="dcard"><h3>הקישור לא תקין</h3><p>ייתכן שהקישור נחתך בהעתקה. בקש/י מהמתווך לשלוח אותו שוב.</p></div></div>'})};
 openSignHash();window.addEventListener('hashchange',openSignHash);
+const openDeckHash=()=>{if(location.hash.startsWith('#deck='))unpack(location.hash.slice(6)).then(D=>openDeck(D,{link:true})).catch(()=>toast('קישור המצגת לא תקין'))};openDeckHash();window.addEventListener('hashchange',openDeckHash);
 cap('db').then(async db=>{if(!db)return;S.db=db;
   try{for(const kind of ['profiles','templates','projects']){const snap=await db.collection(kind).get();snap.docs.forEach(d=>{S[kind][d.id]=clone(d.data())});LS.set('ms.'+kind,S[kind])}}catch(e){}
   renderTemplates();renderSrc();if(document.body.classList.contains('devmode')){devFill();renderDev()}const k=S.workKey;S.workKey='';compute();if(S.workKey!==k)compute()});
