@@ -1255,7 +1255,7 @@ const IDB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open('ms-survey',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false)}catch(e){res(false)}})},
   get(k){return new Promise(res=>{if(!this.db)return res(null);try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
   set(k,v){return new Promise(res=>{if(!this.db)return res(false);try{const tx=this.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)}catch(e){res(false)}})}};
-async function persistData(){const v={deals:S.deals,listings:S.listings,sample:S.sample};
+async function persistData(){const v={deals:S.deals.filter(r=>!r.remote),listings:S.listings,sample:S.sample};
   if(await IDB.set('data',v)){try{localStorage.removeItem('ms.data.v1')}catch(e){}return}
   if(!LS.set('ms.data.v1',v))toast('הדפדפן לא מאפשר לשמור כמות כזו – הנתונים זמינים עד רענון הדף')}
 async function saveDoc(kind,id,obj){S[kind][id]=obj;LS.set('ms.'+kind,S[kind]);if(S.db){try{await S.db.doc(kind+'/'+id).set(obj);return true}catch(e){return false}}return false}
@@ -1540,7 +1540,7 @@ $('#bCopy').onclick=async()=>{if(!S.last)return;const d=sheetData();const rows=S
 $('#bClear').onclick=()=>{if($('#bClear').dataset.arm!=='1'){$('#bClear').dataset.arm='1';$('#bClear').textContent='לחץ שוב לאישור';setTimeout(()=>{$('#bClear').dataset.arm='';$('#bClear').textContent='נקה נתונים'},3000);return}
   S.deals=[];S.listings=[];S.sample=false;S.plansGeo=[];IDB.set('plans',[]);persistData();$('#bClear').dataset.arm='';$('#bClear').textContent='נקה נתונים';fillCities();S.workKey='';compute();renderSrc()};
 function renderSrc(){const src=[...new Set(S.deals.concat(S.listings).map(r=>r.src).filter(Boolean))].join(', ');
-  $('#srcLine').textContent=`${N(S.deals.length)} עסקאות · ${N(S.listings.length)} מודעות${S.plansGeo.length?' · '+N(S.plansGeo.length)+' תכניות':''}`+(src?' · '+src:'')+(S.db?' · פרופילים נשמרים בענן':'');
+  $('#srcLine').textContent=`${N(S.deals.length)} עסקאות · ${N(S.listings.length)} מודעות${S.plansGeo.length?' · '+N(S.plansGeo.length)+' תכניות':''}`+(src?' · '+src:'')+(S.db?' · פרופילים נשמרים בענן':'')+(OD.idx?` · מאגר פתוח: ${OD.idx.cities.length} ערים, עד ${String(Math.max(...OD.idx.cities.map(c=>c.to))).replace(/(\d{4})(\d\d)(\d\d)/,'$2.$1')}`:'');
   $('#sampleNote').textContent=S.sample?'נתוני ניסוי: 41 עסקאות אמיתיות בחדרה (שכונת הפארק וסביבתה עד כ-1 ק"מ, 2022 ו-2026) ו-25 מודעות פעילות, כפי שהופיעו בעמודים ציבוריים של מדלן ויד2 ב-30.11.2026. זה מדגם חלקי, לא כל עסקאות רשות המסים; חלק מהמחירים מעוגלים לאלפי ש"ח, ותכונות כמו חניה ומחסן אינן ידועות. לסקר מלא ייבא קובץ מ"מידע נדל"ן".':'';if($('#railSrc'))$('#railSrc').textContent=`${N(S.deals.length)} עסקאות${S.plansGeo.length?' · '+N(S.plansGeo.length)+' תכניות':''}${S.sample?' · נתוני ניסוי':''}`}
 
 /* ================= PLANNING LAYER UI ================= */
@@ -1651,6 +1651,26 @@ const QEngine={
     return{H,center,xyN,mbb,IX,plans,renew,ref,win,tol,lv,byRooms,trend,recent,lst,est,removed:H.filter(r=>r.why&&room(r,tol)).length,unknown,conf:set.length>=15?'h':set.length>=6?'m':'l'};
   }
 };
+/* ================= OPEN DATA (v16): per-city files on the website ================= */
+const OD={idx:null,loaded:{},loading:{}};
+const odBase=()=>{if(location.protocol==='file:'||/claude\.ai$|claudeusercontent|anthropic/.test(location.hostname))return null;return new URL('data/od/',location.href).href};
+const rEst=a=>a<55?2:a<85?3:a<115?4:a<148?5:6;
+const odCities=()=>OD.idx?OD.idx.cities.map(x=>x.c):[];
+const odCity=c=>OD.idx&&c?OD.idx.cities.find(x=>norm(x.c)===norm(c)||nz(x.c)===nz(c)||cityAliases(x.c).includes(nz(c))):null;
+async function odIndex(){if(OD.idx!==null)return OD.idx;const b=odBase();if(!b)return OD.idx=false;
+  try{const r=await fetch(b+'index.json');OD.idx=r.ok?await r.json():false}catch(e){OD.idx=false}
+  if(OD.idx){SIX=null;try{fillDL()}catch(e){}renderSrc()}return OD.idx}
+async function ensureCity(c){const e=odCity(c);if(!e)return false;if(OD.loaded[e.f])return true;if(OD.loading[e.f])return OD.loading[e.f];
+  OD.loading[e.f]=(async()=>{const r=await fetch(odBase()+e.f+'.json');if(!r.ok)throw new Error(r.status);const j=await r.json();
+    const rows=j.rows.map((x,i)=>{const d=String(x[0]),date=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)),pt=j.types[x[8]],yr=x[5];
+      return{key:'od'+e.f+'_'+i,date,price:x[1],city:j.city,hood:'',street:j.streets[x[6]]||'',houseNo:'',gush:x[7]||'',propType:pt,rooms:rEst(x[2]),roomsEst:true,area:x[2],
+        floor:x[3],floors:x[4],year:yr,elevator:null,parking:null,storage:null,balcony:null,share:null,nature:'',status:(yr&&yr>=new Date(date).getUTCFullYear()-1)||x[9]?'new':'second',
+        floorCat:floorCat(x[3],x[4],pt),src:'מאגר עסקאות פתוח (odata.org.il, CC BY)',remote:true}});
+    S.deals=S.deals.concat(rows);OD.loaded[e.f]=true;SIX=null;try{fillCities()}catch(err){}renderSrc();return true})();
+  try{return await OD.loading[e.f]}catch(err){delete OD.loading[e.f];toast('טעינת העסקאות של '+c+' נכשלה. בדוק את החיבור ונסה שוב.');return false}}
+const needCity=c=>{const e=odCity(c);return!!(e&&!OD.loaded[e.f])};
+const loadingHTML=c=>`<div class="qempty"><p style="margin:0">טוען את עסקאות ${esc(c)} מהמאגר הפתוח…</p></div>`;
+
 /* ================= SMART SEARCH (v13) ================= */
 const QX={house:'',geo:false,lat:null,lng:null};
 const nz=x=>String(x??'').replace(/[״"]/g,'').replace(/[׳'`]/g,'').replace(/[-–—_/\\.]/g,' ').replace(/\s+/g,' ').trim();
@@ -1669,6 +1689,7 @@ function sIndex(){
       if(r.hood){const k=r.city+'|'+r.street;(hc[k]=hc[k]||{})[r.hood]=(hc[k][r.hood]||0)+1}}});
   SIX=[...m.values()].map(e=>{if(e.t==='street'){const h=hc[e.city+'|'+e.street];if(h){const ks=Object.keys(h);e.hoods=ks.length;e.hint=ks.sort((a,b)=>h[b]-h[a])[0]}}
     e.label=e.t==='city'?e.city:e.t==='hood'?e.hood+', '+e.city:e.street+', '+e.city;e.k=' '+nz(e.label).replace(/,/g,'')+' ';return e});
+  (OD.idx?OD.idx.cities:[]).forEach(x=>{if(!SIX.some(e=>e.t==='city'&&norm(e.city)===norm(x.c)))SIX.push({t:'city',city:x.c,n:x.n,label:x.c,k:' '+nz(x.c)+' '})});
   SIXn=S.deals.length;return SIX}
 const cityAliases=c=>{const a=new Set([nz(c)]);const p=c.split(/\s*[-–]\s*/);if(p.length>1)p.forEach(x=>x.length>2&&a.add(nz(x)));return[...a]};
 const hoodAliases=h=>{const a=new Set([nz(h)]);const x=nz(h).replace(/^(שכונת|שכ|רובע|קרית|קריית)\s+/,'');if(x.length>1)a.add(x);return[...a]};
@@ -1685,7 +1706,7 @@ function parseSmart(raw){
   t=t.replace(/דירת\s+(\d(?:[.,]5)?)(?=[\s,])/,(m,a)=>{if(out.rooms==null)out.rooms=Math.min(6,parseFloat(a.replace(',','.')));return ' '});
   let text=' '+nz(t.replace(/,/g,' , ')).replace(/ ?, ?/g,' , ')+' ';
   const cut=f=>{text=(text.slice(0,f.i)+' '+text.slice(f.i+f.len)).replace(/\s+/g,' ');if(text[0]!==' ')text=' '+text};
-  const cities=[...new Set(S.deals.map(r=>r.city).filter(Boolean))];
+  const cities=[...new Set(S.deals.map(r=>r.city).filter(Boolean).concat(odCities()))];
   const fc=findName(text,cities,cityAliases);
   if(fc){out.city=fc.nm;out.cityFound=true;cut(fc);if(fc.al!==nz(fc.nm)){const h=S.deals.find(r=>r.city===fc.nm&&r.hood&&hoodAliases(r.hood).includes(fc.al));if(h)out.hood=h.hood}}
   else{const cur=$('#q-city').value.trim();out.city=cities.find(c=>norm(c)===norm(cur))||(cities.length===1?cities[0]:'')}
@@ -1715,9 +1736,9 @@ function applyParsed(p){
   const rr=p.rooms==null?null:p.rooms>=6?6:Math.round(p.rooms*2)/2;setRooms(rr!=null&&rr<2?2:rr);
   if($('#q-rad').value&&!p.street&&!p.hood)$('#q-rad').value='';fillDL()}
 let PU=[];
-function smartSubmit(){closeSugg();
+async function smartSubmit(){clearTimeout(sgT);closeSugg();
   const txt=smartEl.value.trim();
-  if(txt&&txt!==lastCanon){const p=parseSmart(txt);PU=p.unknown;
+  if(txt&&txt!==lastCanon){let p=parseSmart(txt);if(p.city&&needCity(p.city)){$('#qres').innerHTML=loadingHTML(p.city);await ensureCity(p.city);p=parseSmart(txt)}PU=p.unknown;
     if(!p.city){renderChips(readQ());$('#qres').innerHTML=`<div class="qempty"><h3 style="font-size:22px">לא זיהיתי עיר בחיפוש</h3><p style="margin:0">הוסף שם של עיר או בחר מההצעות שמופיעות בזמן ההקלדה. ערים שיש עליהן נתונים: ${esc([...new Set(S.deals.map(r=>r.city))].slice(0,12).join(', '))}.</p></div>`;return}
     applyParsed(p)}else PU=[];
   runQuick();smartEl.value=lastCanon}
@@ -1740,7 +1761,7 @@ $('#q-chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]')
 /* suggestions */
 function suggest(){
   const txt=smartEl.value;const p=parseSmart(txt);
-  let toks=nz(txt.replace(/(\d{2,4})\s*(מ"ר|מ״ר|מטר|מר)|\d(\.5)?\s*\+?\s*(חדרים|חד'|חד׳|חד)|\d+/g,' ')).split(' ').filter(w=>w&&!['רחוב','רח','שכונת','ב'].includes(w));
+  let toks=nz(txt.replace(/(\d{2,4})\s*(מ"ר|מ״ר|מטר|מר)|\d(\.5)?\s*\+?\s*(חדרים|חד'|חד׳|חד)|\d+/g,' ')).split(' ').filter(w=>w&&/[א-תa-z]/i.test(w)&&!['רחוב','רח','שכונת','ב'].includes(w));
   if(!toks.length){closeSugg();return}
   const hit=(k,w)=>{if(k.includes(' '+w))return 2;if(w.length>2&&/^[בלוהמ]/.test(w)&&k.includes(' '+w.slice(1)))return 2;return k.includes(w)&&w.length>1?1:0};
   const res=[];
@@ -1790,12 +1811,15 @@ const wq=(a,p)=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x.v-y.v),W=
 const ago=m=>m<1?'החודש':m<1.5?'לפני חודש':m<12?`לפני ${Math.round(m)} חודשים`:m<18?'לפני שנה':`לפני ${(m/12).toFixed(1).replace('.0','')} שנים`;
 function bottomLine(R,q,place,rl){
   const ok=R.H.filter(r=>!r.why&&r.ppsqm>0);if(ok.length<3)return null;
+  let pool=ok;for(const w of [24,36,60]){const x=ok.filter(r=>r.date>=R.ref-w*MON);if(x.length>=8){pool=x;break}}
   const stM=r=>!!q.street&&norm(r.street).includes(norm(q.street));
   const ctr=q.lat!=null?{lat:q.lat,lng:q.lng}:R.center;
-  const sc=ok.map(r=>{let s=0;const tags=[];const m=(R.ref-r.date)/MON;
+  const IXb=q.street&&!q.idx?cityIndex(q.city):null;if(IXb){const st=ok.filter(r=>stM(r)&&!pool.includes(r));pool=pool.concat(st.map(r=>{const f=IXb.f(r.date);return{...r,ppsqm:r.ppsqm*f,price:r.price*f,_adj:true}}))}
+  if(q.street){const stp=pool.filter(stM);if(stp.length>=5)pool=stp}
+  const sc=pool.map(r=>{let s=0;const tags=[];const m=(R.ref-r.date)/MON;
     if(q.rooms!=null){if(r.rooms==null)s+=.9;else{const d=q.rooms>=6?Math.max(0,6-r.rooms):Math.abs(r.rooms-q.rooms);s+=d*1.2;if(d===0)tags.push('אותו מספר חדרים');else if(d<=.5)tags.push('חצי חדר הבדל');else tags.push(r.rooms+' חד׳')}}
     if(q.area){const d=Math.abs(r.area-q.area)/q.area;s+=d*3;if(d<=.1)tags.push('שטח דומה')}
-    s+=m/12*.7;tags.push(ago(m));
+    s+=m/12*(r._adj?.25:.7);tags.push(ago(m)+(r._adj?' · מותאם למדד':''));
     if(q.street){if(stM(r)){tags.unshift(q.house&&String(r.houseNo)===String(q.house)?'אותו בניין':'אותו רחוב');if(q.house&&String(r.houseNo)===String(q.house))s-=.25}else s+=.5}
     let dist=null;if(ctr&&hasXY(r)){dist=geoDist(ctr.lat,ctr.lng,r.lat,r.lng);s+=dist/600*.5;if(q.lat!=null)tags.push(Math.round(dist/10)*10+" מ' ממך")}
     return{r,s,m,tags,w:1/(.25+Math.max(0,s))}}).sort((a,b)=>a.s-b.s);
@@ -1822,6 +1846,7 @@ function bottomLine(R,q,place,rl){
   const say=q.area?`${what} של ${N(q.area)} מ"ר ${esc(where)} שווה כנראה <span class="n">${milR(lo*q.area,hi*q.area)}</span>.`
                  :`${what} ${esc(where)} נמכרת כנראה ב-<span class="n">⁦${N(lo)}–${N(hi)}⁩</span> ₪ למ"ר.`;
   if(q.rooms!=null&&nSet<3)cmp.unshift(`<b>כמעט אין עסקאות של ${what.replace('דירת ','דירות ')} כאן</b>, ולכן ההערכה נשענת על דירות בגודל אחר. כדאי להרחיב רדיוס או לבחור "הכול"`);
+  if(top5.some(c=>c.r.roomsEst))cmp.push('מספר החדרים בעסקאות מהמאגר הפתוח משוער לפי השטח');
   const facts=[...cmp,yoyTxt,`ההערכה מבוססת על ${comps.length} העסקאות הדומות ביותר${q.idx&&R.IX?', במחירים מותאמים להיום':''}`];
   if(!q.area)facts.splice(facts.length-1,0,'הוסף שטח (למשל "110 מ״ר") כדי לקבל שווי בשקלים');
   const plain=[place+' · '+rl,(q.area?`שווי מוערך: ${mil(pp*q.area)} (טווח ${milR(lo*q.area,hi*q.area)})`:`מחיר מוערך למ"ר: ${N(pp)} ₪ (טווח ${N(lo)}–${N(hi)})`),
@@ -1845,7 +1870,7 @@ function bottomLine(R,q,place,rl){
     comps:top5.map(c=>({addr:(c.r.street&&c.r.street!=='לא צוין'?c.r.street+' '+(c.r.houseNo||''):c.r.hood||'').trim(),date:c.r.date,rooms:c.r.rooms,area:c.r.area,price:c.r.price,ppsqm:Math.round(c.r.ppsqm),tags:c.tags}))};
   return{html,plain,pp,lo,hi,ov,data}}
 async function blAct(a){
-  if(a==='deck'){openDeck(deckFromQuick());return}
+  if(a==='deck'){await ensureCity(readQ().city);openDeck(deckFromQuick());return}
   if(a==='copy'){try{await navigator.clipboard.writeText(S.bl.plain);toast('הסיכום הועתק. אפשר להדביק בוואטסאפ או במייל')}catch(e){toast('ההעתקה נחסמה בתצוגה זו')}}
   if(a==='pdf'){const d=$('#bl details.why'),was=d&&d.open;if(d)d.open=true;document.documentElement.classList.add('printcard');
     const end=()=>{document.documentElement.classList.remove('printcard');if(d)d.open=was;window.removeEventListener('afterprint',end)};
@@ -1855,7 +1880,7 @@ const RO=[2,2.5,3,3.5,4,4.5,5,5.5,6];
 $('#q-rooms').insertAdjacentHTML('beforeend',`<label class="rchip"><input type="radio" name="qr" value=""><span>הכול</span></label>`+RO.map(v=>`<label class="rchip"><input type="radio" name="qr" value="${v}"><span><bdi dir="ltr">${v===6?'6+':v}</bdi></span></label>`).join(''));
 const opt=a=>a.map(v=>`<option value="${esc(v)}">`).join('');
 function fillDL(){const c=norm($('#q-city').value),h=norm($('#q-hood').value);
-  $('#dl-city').innerHTML=opt([...new Set(S.deals.map(r=>r.city).filter(Boolean))].sort());
+  $('#dl-city').innerHTML=opt([...new Set(S.deals.map(r=>r.city).filter(Boolean).concat(odCities()))].sort());
   const inC=S.deals.filter(r=>norm(r.city)===c);
   $('#dl-hood').innerHTML=opt([...new Set(inC.map(r=>r.hood).filter(Boolean))].sort());
   $('#dl-street').innerHTML=opt([...new Set(inC.filter(r=>!h||norm(r.hood)===h).map(r=>r.street).filter(s=>s&&s!=='לא צוין'))].sort())}
@@ -1866,6 +1891,7 @@ const readQ=()=>{const r=($('#q-rooms input:checked')||{}).value;const a=parseFl
 ['q-rad','q-idx'].forEach(id=>$('#'+id).addEventListener('change',()=>runQuick()));
 function runQuick(){
   const q=readQ();LS.set('ms.quick',q);const el=$('#qres');syncSmart(q);
+  if(needCity(q.city)){el.innerHTML=loadingHTML(q.city);ensureCity(q.city).then(ok=>{if(ok)runQuick()});return}
   if(!q.city){el.innerHTML='<p>הקלד כתובת, רחוב, שכונה או עיר כדי להתחיל.</p>';return}
   const k=q.city+' | '+(q.hood||'כל העיר');const sp=S.profiles[profId(k)];const P=sp?sp:{...clone(DEF),manual:{}};
   const R=QEngine.run(S.deals,S.listings,q,P);
@@ -2045,7 +2071,7 @@ function devHub(){if(!$('#dv-sites').children.length){$('#dv-sites').innerHTML=S
     $('#dv-gloss').innerHTML=GLOSS.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')}
   $('#dv-checks').innerHTML=CHECKS.map(c=>`<label><input type="checkbox" data-chk="${c[0]}"${D.checks[c[0]]?' checked':''}><span><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span></label>`).join('');
   const n=CHECKS.filter(c=>D.checks[c[0]]).length;$('#dv-prog').style.width=(n/CHECKS.length*100)+'%';$('#dv-progT').textContent=`הושלמו ${n} מתוך ${CHECKS.length} בדיקות${D.name?' בפרויקט "'+D.name+'"':''}.`}
-function renderDev(){devArea();devLand();devCombo();devHub()}
+function renderDev(){if(needCity(D.city)){ensureCity(D.city).then(ok=>{if(ok)renderDev()})}devArea();devLand();devCombo();devHub()}
 let devT;function devSave(){clearTimeout(devT);devT=setTimeout(()=>LS.set('ms.dev',D),300)}
 function setStep(s){devStep=s;$$('.steps button').forEach(b=>b.setAttribute('aria-selected',b.dataset.step===s));$$('#devbody>section').forEach(x=>x.classList.toggle('on',x.dataset.step===s));LS.set('ms.devStep',s);if(typeof railSync==='function')railSync()}
 $$('.steps button').forEach(b=>b.onclick=()=>setStep(b.dataset.step));
@@ -2162,6 +2188,7 @@ const payloadOf=o=>({v:1,id:o.id,created:o.created,type:o.type,kind:o.kind,prop:
 
 /* ---------- comparison for the order's property ---------- */
 function brCompute(){const p=O.prop;brCma=null;
+  if(needCity(p.city)){ensureCity(p.city).then(ok=>{if(ok)brView()});return'<p class="hint">טוען עסקאות מהמאגר הפתוח…</p>'}
   if(!p.city){return'<p class="hint">הזן עיר ורחוב כדי לקבל השוואה לשוק.</p>'}
   const q={city:p.city,hood:'',street:p.street||'',house:p.house||'',rooms:p.rooms?Math.min(6,Math.round(+p.rooms*2)/2):null,area:+p.area||null,radius:0,idx:false};
   const k=q.city+' | כל העיר',sp=S.profiles[profId(k)],P=sp?sp:{...clone(DEF),manual:{}};
@@ -2421,7 +2448,7 @@ function deckData(src){
     place,rl,ref:R.ref,bl:B?B.data:null,lv:{street:pick(R.lv.street),hood:hood?pick(R.lv.hood):null,hoodAll:hood?pick(R.lv.hoodAll):null,city:pick(R.lv.city)},
     byRooms:R.byRooms.map(b=>({k:b.k,n:b.n,mean:Math.round(b.mean),medPrice:Math.round(b.medPrice)})),trend:R.trend.map(t=>({label:t.label,med:Math.round(t.med),n:t.n})),
     dev:dv(DA),devCity:dv(DC),plans:off,uplans:(R.plans||[]).slice(0,8).map(p=>({scope:p.scope,value:p.value,landUse:p.landUse,type:p.type,status:p.status,plan:p.plan})),
-    renew:R.renew?{a:Math.round(R.renew.a),b:Math.round(R.renew.b),na:R.renew.na,nb:R.renew.nb}:null,map,gq}}
+    odUsed:R.H.some(r=>r.remote),renew:R.renew?{a:Math.round(R.renew.a),b:Math.round(R.renew.b),na:R.renew.na,nb:R.renew.nb}:null,map,gq}}
 
 /* ---------- slide builders ---------- */
 const pc=v=>v==null||!isFinite(v)?'—':(v>0?'+':'')+(v*100).toFixed(1)+'%';
@@ -2489,7 +2516,7 @@ function deckSlides(D){const p=D.prop,c=D.bl,sl=[],T=D.type==='sale'?'למכיר
     <div><h3>בדיקות מומלצות</h3><ol class="chkl"><li>התכנית החלה על המגרש: ייעוד, זכויות בנייה ויחידות דיור – והאם יש זכויות לא מנוצלות.</li><li>תכניות בהכנה או בהפקדה בסביבה, ותכניות התחדשות עירונית ברחוב.</li><li>נסח טאבו: בעלים, שעבודים והערות אזהרה.</li><li>היטל השבחה צפוי מול הוועדה המקומית.</li><li>מגבלות: שימור, הפקעות, קווי תשתית.</li></ol></div></div></section>`)}
   /* 9 closing */
   sl.push(`<section class="slide cover end"><div class="ck">לשיחה ולסיור בנכס</div><h1>${D.br?esc(D.br.name):'תודה'}</h1>${D.br?`<p class="cs">${[D.br.office,D.br.license&&'רישיון תיווך '+D.br.license,D.br.phone,D.br.email].filter(Boolean).map(esc).join(' · ')}</p>`:''}
-    <p class="disc">הנתונים מבוססים על עסקאות שדווחו לרשות המסים ועל מידע תכנוני ציבורי, נכון ל-${dmy(D.ref)}. ההערכות סטטיסטיות ואינן שומת מקרקעין, חוות דעת תכנונית או ייעוץ משפטי.</p></section>`);
+    <p class="disc">הנתונים מבוססים על עסקאות שדווחו לרשות המסים${D.odUsed?' (בין היתר ממאגר עסקאות פתוח ב-odata.org.il, רישיון CC BY; מספר החדרים בו משוער לפי השטח)':''} ועל מידע תכנוני ציבורי, נכון ל-${dmy(D.ref)}. ההערכות סטטיסטיות ואינן שומת מקרקעין, חוות דעת תכנונית או ייעוץ משפטי.</p></section>`);
   return sl}
 
 /* ---------- viewer ---------- */
@@ -2517,7 +2544,7 @@ document.addEventListener('keydown',e=>{if(!DK||e.target.closest&&e.target.close
 const deckFromOrder=()=>deckData({...O.prop,type:O.type,kind:O.kind,price:O.price});
 const deckFromQuick=()=>{const q=readQ();return deckData({city:q.city,hood:q.hood,street:q.street,house:q.house,rooms:q.rooms,area:q.area})};
 
-$('#br-deck').onclick=()=>{if(!O.prop.city){toast('הזן עיר ורחוב');return}openDeck(deckFromOrder())};
+$('#br-deck').onclick=async()=>{if(!O.prop.city){toast('הזן עיר ורחוב');return}await ensureCity(O.prop.city);openDeck(deckFromOrder())};
 /* ================= SIDE RAIL ================= */
 function railSync(){const m=document.body.classList.contains('quickmode')?'quick':document.body.classList.contains('devmode')?'dev':document.body.classList.contains('brokermode')?'broker':'pro';
   $$('#rail [data-go]').forEach(b=>{const g=b.dataset.go,on=g===m||(m==='dev'&&g==='dev:'+devStep);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
@@ -2550,6 +2577,7 @@ compute();renderTemplates();renderSrc();
  setMode(['pro','dev','broker'].includes(LS.get('ms.mode'))?LS.get('ms.mode'):'quick')}
 const openSignHash=()=>{if(location.hash.startsWith('#sign='))unpack(location.hash.slice(6)).then(p=>renderSign(p)).catch(()=>{document.body.classList.add('signmode');$('#sign').innerHTML='<div class="sgw sgbody"><div class="dcard"><h3>הקישור לא תקין</h3><p>ייתכן שהקישור נחתך בהעתקה. בקש/י מהמתווך לשלוח אותו שוב.</p></div></div>'})};
 openSignHash();window.addEventListener('hashchange',openSignHash);
+odIndex().then(ix=>{if(!ix)return;const b=document.body.classList;if(b.contains('quickmode'))runQuick();else if(b.contains('brokermode'))brView()});
 const openDeckHash=()=>{if(location.hash.startsWith('#deck='))unpack(location.hash.slice(6)).then(D=>openDeck(D,{link:true})).catch(()=>toast('קישור המצגת לא תקין'))};openDeckHash();window.addEventListener('hashchange',openDeckHash);
 cap('db').then(async db=>{if(!db)return;S.db=db;
   try{for(const kind of ['profiles','templates','projects']){const snap=await db.collection(kind).get();snap.docs.forEach(d=>{S[kind][d.id]=clone(d.data())});LS.set('ms.'+kind,S[kind])}}catch(e){}
