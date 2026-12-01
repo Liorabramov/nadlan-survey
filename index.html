@@ -196,7 +196,8 @@ body.devmode .app,body.devmode .proonly{display:none!important}
 .fld>span{font-weight:600}
 .fld small{color:var(--mute);font-size:12.5px;line-height:1.35}
 .fld .in{display:flex;align-items:center;gap:6px}
-.fld .in em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.fld .in em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap;flex:none}
+.fld .in input{flex:1;min-width:0;width:auto}
 .fld input[type=number],.fld input[type=text]{min-height:44px;font-size:16px}
 .big{background:var(--yel);color:#121826;border-radius:14px;padding:16px 18px}
 .big .l{font-weight:600}.big .v{font-family:Rubik,Heebo,sans-serif;font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.1;margin:4px 0}
@@ -568,59 +569,59 @@ body.signmode #rail,body.signmode #railBg,body.signmode .top,body.signmode #quic
 body:not(.deckmode) #deck{display:none}
 body.deckmode{overflow:hidden}
 #deck{position:fixed;inset:0;z-index:200;background:#1C221E;color:#24271F;display:flex;flex-direction:column;outline:none;font-family:Heebo,Arial,sans-serif}
-.dstage{flex:1;display:grid;place-items:center;overflow:hidden;padding:12px;min-height:0}
-.slide{display:none;width:min(96vw,calc((100vh - 84px)*16/9));aspect-ratio:16/9;background:#F7F4ED;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0/.45);container-type:inline-size;font-size:1.45cqw;padding:3.6em 4.6em 3em;box-sizing:border-box;overflow:hidden;position:relative;border-top:.45em solid #5E7F66;flex-direction:column;gap:.9em;line-height:1.45}
-.slide.on{display:flex}
-.slide .sk{color:#5E7F66;font-weight:800;font-size:.95em;letter-spacing:.03em}
-.slide h2{font-size:2em;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
-.slide h3{font-size:1.1em;margin:0 0 .5em;font-weight:800}
-.slide.cover{background-color:#2E3A32;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(160deg,rgb(94 127 102/.22),transparent 55%);background-size:2.6em 2.6em,2.6em 2.6em,auto;color:#fff;justify-content:center}
-.cover h1{font-size:3.4em;margin:.15em 0;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.02em}
-.ck{color:#C9A66B;font-weight:700;font-size:1.1em}
-.cs{font-size:1.35em;color:rgb(255 255 255/.82);margin:0}.cs b{color:#fff}
-.cfoot{position:absolute;inset-inline:4.6em;bottom:2.6em;display:flex;justify-content:space-between;align-items:end;gap:2em;flex-wrap:wrap}
-.dbr b{display:block;font-size:1.3em}.dbr span{color:rgb(255 255 255/.7);font-size:.95em}
-.ctoc{display:flex;flex-wrap:wrap;gap:.4em 1.2em;font-size:.88em;color:rgb(255 255 255/.75);max-width:62%;justify-content:flex-end}
-.ctoc i{font-style:normal;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:rgb(255 255 255/.12);margin-inline-end:.4em}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;align-items:start;flex:1;min-height:0}
-.g2b{grid-template-columns:1.15fr 1fr}
-.kbox{background:#2E3A32;color:#f1f0ee;border-radius:.6em;padding:1.3em 1.5em;display:grid;gap:.35em}
-.kbox .kl{color:rgb(241 240 238/.7);font-size:.95em}
-.kv{font-size:3em;font-weight:800;color:#C9A66B;line-height:1.1}
-.kr{font-size:1em}
-.kask{margin-top:.5em;padding:.5em .8em;border-radius:.4em;font-weight:700}.kask.ok{background:rgb(47 125 91/.35)}.kask.hi{background:rgb(155 44 44/.4)}.kask.lo{background:rgb(176 122 42/.4)}
-.pill{display:inline-flex;gap:.45em;align-items:center;border:2px solid currentColor;border-radius:99em;padding:.15em .9em;font-weight:800}.pill i{width:.6em;height:.6em;border-radius:50%;background:currentColor}
-.pill.h{color:#2f7d5b}.pill.m{color:#b07a2a}.pill.l{color:#9b2c2c}
-.dl{list-style:none;padding:0;margin:.9em 0;display:grid;gap:.35em}
-.dl li::before{content:'';display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-inline-end:.5em;background:#8a8d91}
-.dl li.h::before{background:#2f7d5b}.dl li.m::before{background:#b07a2a}.dl li.l::before{background:#9b2c2c}
-.dfacts{margin:0;padding-inline-start:1.2em;display:grid;gap:.45em}.dfacts li::marker{color:#5E7F66}.dfacts.dbig{font-size:1.12em}
-.dt2{width:100%;border-collapse:collapse;font-size:1em}.dt2 th{background:#ECE7DC;text-align:start;padding:.45em .7em;font-weight:700}.dt2 td{padding:.5em .7em;border-bottom:1px solid #E2DCCF}
-.dt2 tr.sel td{background:rgb(94 127 102/.13);font-weight:700}.dt2.sm{font-size:.92em}
-.tg{display:inline-block;background:rgb(94 127 102/.13);border-radius:.3em;padding:0 .4em;margin:.1em;font-size:.8em}
-.dmute{color:#6B6F66;font-size:.88em;margin:0}.dmute.dbig{font-size:1.1em}
-.dsvg{width:100%;height:auto;color:#24271F;max-height:21em;display:block}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
-.kpi2{background:#fff;border:1px solid #E2DCCF;border-radius:.6em;padding:.8em 1em;display:grid;gap:.15em}.kpi2 .kl{color:#6B6F66;font-size:.9em}.kv2{font-size:1.8em;font-weight:800;color:#4C6B54;line-height:1.15}.kpi2 .kr{font-size:.82em;color:#6B6F66}
-.plist{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
-.ps{display:inline-block;border-radius:.3em;padding:.05em .5em;color:#fff;font-size:.85em;margin-inline-end:.5em;font-weight:700}.ps.ok{background:#2f7d5b}.ps.dep{background:#9b2c2c}.ps.prog{background:#b07a2a}.ps.rej{background:#8a8d91}
-.dlinks{display:flex;flex-wrap:wrap;gap:.5em 1.4em;margin:1em 0 0}.dlinks a{color:#4C6B54;font-weight:700}
-.chkl{margin:0;padding-inline-start:1.3em;display:grid;gap:.45em}.chkl li::marker{color:#5E7F66;font-weight:800}
-.dmap{flex:1;min-height:0}.dmap svg{max-height:22em;width:100%}.dmap .lg{font-size:.8em}
-.disc{position:absolute;bottom:2.6em;inset-inline:4.6em;font-size:.85em;color:rgb(255 255 255/.6);margin:0}
-.dctl{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#263029;color:#f1f0ee;font-size:15px}.dctl .sp{flex:1}
-.dctl .btn{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.2);color:#fff}.dctl .btn.pri{background:#5E7F66;border-color:#5E7F66}
-#dcount{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
-.dsh{position:fixed;bottom:64px;inset-inline:16px;max-width:760px;margin-inline:auto;background:#fff;border-radius:10px;padding:10px;display:flex;gap:8px;box-shadow:0 10px 30px rgb(0 0 0/.4);z-index:210}.dsh input{flex:1;direction:ltr;font-size:13px;min-height:36px}
-@media (max-width:760px),(max-aspect-ratio:1/1){
+#deck .dstage{flex:1;display:grid;place-items:center;overflow:hidden;padding:12px;min-height:0}
+#deck .slide{display:none;width:min(96vw,calc((100vh - 84px)*16/9));aspect-ratio:16/9;background:#F7F4ED;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0/.45);container-type:inline-size;font-size:1.45cqw;padding:3.6em 4.6em 3em;box-sizing:border-box;overflow:hidden;position:relative;border-top:.45em solid #5E7F66;flex-direction:column;gap:.9em;line-height:1.45}
+#deck .slide.on{display:flex}
+#deck .slide .sk{color:#5E7F66;font-weight:800;font-size:.95em;letter-spacing:.03em}
+#deck .slide h2{font-size:2em;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
+#deck .slide h3{font-size:1.1em;margin:0 0 .5em;font-weight:800}
+#deck .slide.cover{background-color:#2E3A32;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(160deg,rgb(94 127 102/.22),transparent 55%);background-size:2.6em 2.6em,2.6em 2.6em,auto;color:#fff;justify-content:center}
+#deck .cover h1{font-size:3.4em;margin:.15em 0;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+#deck .ck{color:#C9A66B;font-weight:700;font-size:1.1em}
+#deck .cs{font-size:1.35em;color:rgb(255 255 255/.82);margin:0}#deck .cs b{color:#fff}
+#deck .cfoot{position:absolute;inset-inline:4.6em;bottom:2.6em;display:flex;justify-content:space-between;align-items:end;gap:2em;flex-wrap:wrap}
+#deck .dbr b{display:block;font-size:1.3em}#deck .dbr span{color:rgb(255 255 255/.7);font-size:.95em}
+#deck .ctoc{display:flex;flex-wrap:wrap;gap:.4em 1.2em;font-size:.88em;color:rgb(255 255 255/.75);max-width:62%;justify-content:flex-end}
+#deck .ctoc i{font-style:normal;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:rgb(255 255 255/.12);margin-inline-end:.4em}
+#deck .g2{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;align-items:start;flex:1;min-height:0}
+#deck .g2b{grid-template-columns:1.15fr 1fr}
+#deck .kbox{background:#2E3A32;color:#f1f0ee;border-radius:.6em;padding:1.3em 1.5em;display:grid;gap:.35em}
+#deck .kbox .kl{color:rgb(241 240 238/.7);font-size:.95em}
+#deck .kv{font-size:3em;font-weight:800;color:#C9A66B;line-height:1.1}
+#deck .kr{font-size:1em}
+#deck .kask{margin-top:.5em;padding:.5em .8em;border-radius:.4em;font-weight:700}#deck .kask.ok{background:rgb(47 125 91/.35)}#deck .kask.hi{background:rgb(155 44 44/.4)}#deck .kask.lo{background:rgb(176 122 42/.4)}
+#deck .pill{display:inline-flex;gap:.45em;align-items:center;border:2px solid currentColor;border-radius:99em;padding:.15em .9em;font-weight:800}#deck .pill i{width:.6em;height:.6em;border-radius:50%;background:currentColor}
+#deck .pill.h{color:#2f7d5b}#deck .pill.m{color:#b07a2a}#deck .pill.l{color:#9b2c2c}
+#deck .dl{list-style:none;padding:0;margin:.9em 0;display:grid;gap:.35em}
+#deck .dl li::before{content:'';display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-inline-end:.5em;background:#8a8d91}
+#deck .dl li.h::before{background:#2f7d5b}#deck .dl li.m::before{background:#b07a2a}#deck .dl li.l::before{background:#9b2c2c}
+#deck .dfacts{margin:0;padding-inline-start:1.2em;display:grid;gap:.45em}#deck .dfacts li::marker{color:#5E7F66}#deck .dfacts.dbig{font-size:1.12em}
+#deck .dt2{width:100%;border-collapse:collapse;font-size:1em}#deck .dt2 th{background:#ECE7DC;text-align:start;padding:.45em .7em;font-weight:700}#deck .dt2 td{padding:.5em .7em;border-bottom:1px solid #E2DCCF}
+#deck .dt2 tr.sel td{background:rgb(94 127 102/.13);font-weight:700}#deck .dt2.sm{font-size:.92em}
+#deck .tg{display:inline-block;background:rgb(94 127 102/.13);border-radius:.3em;padding:0 .4em;margin:.1em;font-size:.8em}
+#deck .dmute{color:#6B6F66;font-size:.88em;margin:0}#deck .dmute.dbig{font-size:1.1em}
+#deck .dsvg{width:100%;height:auto;color:#24271F;max-height:21em;display:block}
+#deck .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+#deck .kpi2{background:#fff;border:1px solid #E2DCCF;border-radius:.6em;padding:.8em 1em;display:grid;gap:.15em}#deck .kpi2 .kl{color:#6B6F66;font-size:.9em}#deck .kv2{font-size:1.8em;font-weight:800;color:#4C6B54;line-height:1.15}#deck .kpi2 .kr{font-size:.82em;color:#6B6F66}
+#deck .plist{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
+#deck .ps{display:inline-block;border-radius:.3em;padding:.05em .5em;color:#fff;font-size:.85em;margin-inline-end:.5em;font-weight:700}#deck .ps.ok{background:#2f7d5b}#deck .ps.dep{background:#9b2c2c}#deck .ps.prog{background:#b07a2a}#deck .ps.rej{background:#8a8d91}
+#deck .dlinks{display:flex;flex-wrap:wrap;gap:.5em 1.4em;margin:1em 0 0}#deck .dlinks a{color:#4C6B54;font-weight:700}
+#deck .chkl{margin:0;padding-inline-start:1.3em;display:grid;gap:.45em}#deck .chkl li::marker{color:#5E7F66;font-weight:800}
+#deck .dmap{flex:1;min-height:0}#deck .dmap svg{max-height:22em;width:100%}#deck .dmap .lg{font-size:.8em}
+#deck .disc{position:absolute;bottom:2.6em;inset-inline:4.6em;font-size:.85em;color:rgb(255 255 255/.6);margin:0}
+#deck .dctl{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#263029;color:#f1f0ee;font-size:15px}#deck .dctl .sp{flex:1}
+#deck .dctl .btn{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.2);color:#fff}#deck .dctl .btn.pri{background:#5E7F66;border-color:#5E7F66}
+#deck #dcount{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+#deck .dsh{position:fixed;bottom:64px;inset-inline:16px;max-width:760px;margin-inline:auto;background:#fff;border-radius:10px;padding:10px;display:flex;gap:8px;box-shadow:0 10px 30px rgb(0 0 0/.4);z-index:210}#deck .dsh input{flex:1;direction:ltr;font-size:13px;min-height:36px}
+@media (max-width:760px),#deck (max-aspect-ratio:1/1){
  #deck{overflow-y:auto;display:block}
- .dstage{display:grid;gap:14px;place-items:stretch;overflow:visible;padding:12px 10px 80px}
- .slide,.slide.on{display:flex;width:100%;aspect-ratio:auto;font-size:14px;padding:22px 18px 24px;min-height:auto}
- .cfoot,.disc{position:static;margin-top:1.4em}
- .g2,.g2b{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
- .dctl{position:fixed;bottom:0;inset-inline:0}.dctl [data-dk=prev],.dctl [data-dk=next],.dctl [data-dk=full],#dcount{display:none}
- .cover h1{font-size:2.2em}.ctoc{max-width:none;justify-content:flex-start}.dt2{font-size:.85em}.dt2 td,.dt2 th{padding:.4em .35em}
-}
+ #deck .dstage{display:grid;gap:14px;place-items:stretch;overflow:visible;padding:12px 10px 80px}
+ #deck .slide,#deck .slide.on{display:flex;width:100%;aspect-ratio:auto;font-size:14px;padding:22px 18px 24px;min-height:auto}
+ #deck .cfoot,#deck .disc{position:static;margin-top:1.4em}
+ #deck .g2,#deck .g2b{grid-template-columns:1fr}#deck .kpis{grid-template-columns:1fr 1fr}
+ #deck .dctl{position:fixed;bottom:0;inset-inline:0}#deck .dctl [data-dk=prev],#deck .dctl [data-dk=next],#deck .dctl [data-dk=full],#deck #dcount{display:none}
+ #deck .cover h1{font-size:2.2em}#deck .ctoc{max-width:none;justify-content:flex-start}#deck .dt2{font-size:.85em}#deck .dt2 td,#deck .dt2 th{padding:.4em .35em}
+#deck }
 @media print{
  @page{size:A4 landscape;margin:0}
  html.deckprint body>*:not(#deck){display:none!important}
@@ -630,6 +631,26 @@ body.deckmode{overflow:hidden}
  html.deckprint .dstage{display:block;padding:0;overflow:visible}
  html.deckprint .slide{display:flex!important;width:297mm;height:209mm;aspect-ratio:auto;border-radius:0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:1.45cqw;margin:0}
 }
+
+/* ===== v17: land value results ===== */
+.lres{gap:18px}
+.lhero{display:grid;gap:6px;padding:18px 20px}
+.lhero .v{font-size:clamp(30px,3vw,42px)}
+.lmini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;border-top:1px solid rgb(255 255 255/.14);padding-top:10px}
+.lmini span{display:grid;font-size:12.5px;color:rgb(241 240 238/.72)}.lmini b{font-size:16px;color:#fff;font-weight:700}
+.lh{margin:0 0 10px!important;font-size:16px!important}
+.lstack{height:34px!important;border-radius:8px}.lstack i{display:grid;place-items:center;min-width:2px}.lstack em{font-style:normal;font-size:12px;font-weight:700}
+.brk{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+.brk td{padding:7px 4px;border-bottom:1px solid var(--rule);vertical-align:middle;line-height:1.4}
+.steps button{flex:none}
+.brk td i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-inline-end:8px}
+.brk td.n{text-align:left;white-space:nowrap}.brk td.pc{color:var(--mute);width:58px}
+.brk tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.sens2{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;font-size:13.5px}
+.sens2 th{font-weight:700;color:var(--mute);font-size:12.5px;padding:4px 0;background:none}
+.sens2 td{text-align:center;padding:9px 0;border-radius:6px;font-weight:600}
+.sens2 td.base{outline:2px solid var(--ink);outline-offset:-2px;font-weight:800}
+@media(max-width:560px){.lmini{grid-template-columns:1fr 1fr}.sens2{font-size:12px}}
 </style>
 </head>
 <body class="quickmode">
@@ -2038,21 +2059,25 @@ function devArea(){const el=$('#dv-area');if(!D.city){el.innerHTML='<div class="
   return A}
 function devLand(){const r=DevEngine.residual(D),el=$('#dv-land');
   if(!v(D.P)||!v(D.units)){el.innerHTML='<div class="dcard"><h3>חסרים נתונים</h3><p style="margin:0">הזן מספר יחידות דיור ומחיר מכירה (או העבר אותו מבדיקת האזור).</p></div>';return r}
-  const parts=[['קרקע + מס רכישה',r.L*(1+r.t),'#5E7F66'],['בנייה וחניה',r.struct+r.parking,'#2E3A32'],['אגרות והיטלים',r.levies+v(D.bett),'#6a6e73'],['תכנון, פיקוח, שיווק',r.soft+r.mkt,'#b9bcc0'],['מימון',r.finance,'#9b2c2c'],['רווח יזמי',r.profitAmt,'#2f7d5b']];
-  const tot=parts.reduce((a,p)=>a+Math.max(0,p[1]),0)||1;
-  let verdict='';if(r.askPct!=null){const diff=v(D.ask)/r.L-1;verdict=r.L<=0?'<div class="verdict bad">הפרויקט לא מחזיק את הרווח הנדרש גם בקרקע בחינם.</div>':`<div class="verdict ${r.askPct>=r.p?'good':r.askPct>=r.p*.6?'mid':'bad'}">במחיר המבוקש (${mil(v(D.ask))}) הרווח הצפוי הוא ${dpct(r.askPct)} על העלויות. המחיר המבוקש ${diff>0?'גבוה':'נמוך'} ב-${Math.abs(diff*100).toFixed(1)}% מהערך המחושב.</div>`}
+  const parts=[['קרקע + מס רכישה',r.L*(1+r.t),'#5E7F66'],['בנייה וחניה',r.struct+r.parking,'#2E3A32'],['אגרות והיטלים',r.levies+v(D.bett),'#8A8D91'],['תכנון, פיקוח, שיווק',r.soft+r.mkt,'#CFC7B6'],['מימון',r.finance,'#B07A2A'],['רווח יזמי',r.profitAmt,'#C9A66B']];
+  const tot=parts.reduce((a,p)=>a+Math.max(0,p[1]),0)||1,pc1=x=>(Math.max(0,x)/tot*100);
+  let verdict='';if(r.askPct!=null){const diff=v(D.ask)/r.L-1;verdict=r.L<=0?'<div class="verdict bad">הפרויקט לא מחזיק את הרווח הנדרש גם בקרקע בחינם.</div>':`<div class="verdict ${r.askPct>=r.p?'good':r.askPct>=r.p*.6?'mid':'bad'}"><b>במחיר המבוקש (${mil(v(D.ask))})</b> הרווח הצפוי הוא ${dpct(r.askPct)} על העלויות, מול יעד של ${v(D.profit)}%. המחיר המבוקש ${diff>0?'גבוה':'נמוך'} ב-${Math.abs(diff*100).toFixed(1)}% מהערך המחושב.</div>`}
   const steps=[-10,-5,0,5,10];const cell=(dp,dc)=>DevEngine.residual(D,{P:v(D.P)*(1+dp/100),cb:v(D.cb)*(1+dc/100)}).L;
-  el.innerHTML=`<div class="dcard"><div class="big"><div class="l">המחיר המקסימלי לקרקע</div><div class="v n">${r.L>0?mil(r.L):'אין כדאיות'}</div>
-     <div>${r.L>0?`<span class="n">${N(r.L/v(D.units))}</span> ₪ ליחידת דיור · <span class="n">${N(r.L/(v(D.plot)/1000||1))}</span> ₪ לדונם`:'גם קרקע בחינם לא מספיקה לרווח הנדרש'}</div></div>
+  const grid=steps.map(dp=>steps.map(dc=>cell(dp,dc))),base=r.L,mxd=Math.max(...grid.flat().map(x=>Math.abs(x-base)),1);
+  const shade=x=>{if(x<=0)return'background:rgb(155 44 44/.16);color:var(--red)';const t=(x-base)/mxd;return t>=0?`background:rgb(94 127 102/${(t*.45).toFixed(2)})`:`background:rgb(176 122 42/${(-t*.45).toFixed(2)})`};
+  el.innerHTML=`<div class="dcard lres">
+    <div class="big lhero"><div class="l">המחיר המקסימלי לקרקע</div><div class="v n">${r.L>0?mil(r.L):'אין כדאיות'}</div>
+      ${r.L>0?`<div class="lmini"><span><b class="n">${N(r.L/v(D.units))} ₪</b>ליחידת דיור</span><span><b class="n">${N(r.L/(v(D.plot)/1000||1))} ₪</b>לדונם</span><span><b class="n">${mil(r.profitAmt)}</b>רווח יזמי (${v(D.profit)}%)</span></div>`:'<div>גם קרקע בחינם לא מספיקה לרווח הנדרש</div>'}</div>
     ${verdict}
-    <h4>לאן הולך כל שקל מההכנסות</h4><div class="stack" role="img" aria-label="חלוקת ההכנסות">${parts.map(p=>`<i style="width:${(Math.max(0,p[1])/tot*100).toFixed(2)}%;background:${p[2]}"></i>`).join('')}</div>
-    <div class="lg">${parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}</span>`).join('')}</div>
-    <div class="kv"><span>הכנסות (ללא מע"מ)</span><span class="n">${money(r.rev)}</span>${parts.map(p=>`<span>${p[0]}</span><span class="n">${money(p[1])}</span>`).join('')}
-      <span class="tot">שטח למכירה · שטח בנוי</span><span class="tot n">${N(r.sell)} · ${N(r.grossB)} מ"ר</span></div>
-    <h4>רגישות: ערך הקרקע לפי מחיר מכירה ועלות בנייה</h4>
-    <div class="scroll" style="max-height:none;border:0"><table class="sens"><thead><tr><th>מחיר מכירה ↓ / עלות בנייה ←</th>${steps.map(s=>`<th>${s>0?'+':''}${s}%</th>`).join('')}</tr></thead><tbody>
-    ${steps.map(dp=>`<tr><th>${dp>0?'+':''}${dp}%</th>${steps.map(dc=>{const x=cell(dp,dc);return`<td class="n${dp===0&&dc===0?' base':''}${x<0?' neg':''}">${x>0?(x/1e6).toFixed(2)+'M':'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="hint" style="margin:0">ירידה של 5% במחיר המכירה משנה את ערך הקרקע הרבה יותר מ-5%. זו הסיבה לבדוק את המחירים בקפידה בצעד 1.</p></div>`;
+    <div><h4 class="lh">לאן הולך כל שקל מההכנסות</h4>
+    <div class="stack lstack" role="img" aria-label="חלוקת ההכנסות">${parts.map(p=>{const w=pc1(p[1]);return`<i style="width:${w.toFixed(2)}%;background:${p[2]}" title="${p[0]}: ${w.toFixed(0)}%">${w>=9?`<em style="color:${['#CFC7B6','#C9A66B'].includes(p[2])?'#24271F':'#fff'}">${w.toFixed(0)}%</em>`:''}</i>`}).join('')}</div>
+    <table class="brk"><tbody>${parts.map(p=>`<tr><td><i style="background:${p[2]}"></i>${p[0]}</td><td class="n">${money(p[1])}</td><td class="n pc">${pc1(p[1]).toFixed(1)}%</td></tr>`).join('')}</tbody>
+     <tfoot><tr><td>הכנסות (ללא מע"מ)</td><td class="n">${money(r.rev)}</td><td class="n pc">100%</td></tr></tfoot></table>
+    <p class="hint" style="margin:6px 0 0">שטח למכירה ${N(r.sell)} מ"ר · שטח בנוי ${N(r.grossB)} מ"ר</p></div>
+    <div><h4 class="lh">רגישות: ערך הקרקע (מיליון ₪)</h4><p class="hint" style="margin:0 0 8px">שורות: שינוי במחיר המכירה · עמודות: שינוי בעלות הבנייה</p>
+    <table class="sens2"><thead><tr><th></th>${steps.map(s=>`<th><bdi dir="ltr">${s>0?'+':''}${s}%</bdi></th>`).join('')}</tr></thead><tbody>
+    ${steps.map((dp,i)=>`<tr><th><bdi dir="ltr">${dp>0?'+':''}${dp}%</bdi></th>${steps.map((dc,j)=>{const x=grid[i][j];return`<td class="n${dp===0&&dc===0?' base':''}" style="${shade(x)}">${x>0?(x/1e6).toFixed(2):'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+    <p class="hint" style="margin:8px 0 0">ירידה של 5% במחיר המכירה מורידה את ערך הקרקע בהרבה יותר מ-5%. לכן חשוב לבדוק את המחירים בקפידה בצעד 1.</p></div></div>`;
   return r}
 function devCombo(){const c=DevEngine.combo(D),el=$('#dv-combo'),mx=DevEngine.maxShare(D),res=DevEngine.residual(D);
   $('#dv-shareUnits').textContent=v(D.units)?`= ${(c.ownerUnits).toFixed(1)} דירות מתוך ${v(D.units)}`:'';
