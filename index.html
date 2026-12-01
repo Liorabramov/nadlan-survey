@@ -651,6 +651,13 @@ body.deckmode{overflow:hidden}
 .sens2 td{text-align:center;padding:9px 0;border-radius:6px;font-weight:600}
 .sens2 td.base{outline:2px solid var(--ink);outline-offset:-2px;font-weight:800}
 @media(max-width:560px){.lmini{grid-template-columns:1fr 1fr}.sens2{font-size:12px}}
+
+/* ===== v18: land checks ===== */
+.lchk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lchk span{display:grid;gap:2px;background:var(--panel);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--mute);line-height:1.35}
+.lchk b{font-size:17px;color:var(--ink);font-weight:800}
+.lwarn{background:rgb(176 122 42/.12);border:1px solid rgb(176 122 42/.35);border-radius:8px;padding:10px 14px;font-size:14px;display:grid;gap:6px}.lwarn p{margin:0}
+@media(max-width:560px){.lchk{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="quickmode">
@@ -869,6 +876,8 @@ body.deckmode{overflow:hidden}
               <label class="fld"><span>מחיר מסחר</span><div class="in"><input type="number" data-k="commP"><em>₪ למ"ר</em></div></label>
               <label class="fld"><span>המחירים כוללים מע"מ?</span><div class="in"><input type="checkbox" data-k="vatIncl" style="width:22px;height:22px"> <em>כן (כך מדווחות עסקאות מקבלן)</em></div></label>
               <label class="fld"><span>שיעור מע"מ</span><div class="in"><input type="number" data-k="vat"><em>%</em></div><small>18% מאז ינואר 2025.</small></label>
+              <label class="fld"><span>מקור המחיר והגודל</span><select data-k="basis"><option value="reg2mkt">מחיר מעסקאות (שטח רשום), גודל דירה שיווקי</option><option value="same">שניהם מאותו מקור</option></select><small>בעסקאות רשות המסים רשום בדרך כלל שטח קטן מהשטח השיווקי.</small></label>
+              <label class="fld"><span>פער בין שטח שיווקי לרשום</span><div class="in"><input type="number" step="1" data-k="areaAdj"><em>%</em></div><small>המחיר למ"ר מותאם לשטח השיווקי. השאר 10% אם אין לך נתון מדויק.</small></label>
             </div>
           </div>
           <div class="dcard"><h3>עלויות בנייה</h3><p class="hint" style="margin:0">ערכי ברירת המחדל הם הנחות עבודה לבדיקה ראשונית. עדכן לפי הצעת מחיר של קבלן ושמאי.</p>
@@ -884,7 +893,10 @@ body.deckmode{overflow:hidden}
               <label class="fld"><span>תכנון ויועצים</span><div class="in"><input type="number" step="0.5" data-k="plan"><em>% מהבנייה</em></div></label>
               <label class="fld"><span>פיקוח ובלתי צפוי</span><div class="in"><input type="number" step="0.5" data-k="sup"><em>% מהבנייה</em></div></label>
               <label class="fld"><span>שיווק ומכירה</span><div class="in"><input type="number" step="0.5" data-k="mkt"><em>% מההכנסות</em></div></label>
-              <label class="fld"><span>מימון</span><div class="in"><input type="number" step="0.5" data-k="fin"><em>% מהעלויות</em></div><small>ריבית, ליווי בנקאי, ערבויות.</small></label>
+              <label class="fld"><span>מימון בנייה</span><div class="in"><input type="number" step="0.5" data-k="fin"><em>% מהעלויות</em></div><small>ליווי בנקאי ועמלות, על כל העלויות חוץ מהקרקע.</small></label>
+              <label class="fld"><span>ריבית על הקרקע</span><div class="in"><input type="number" step="0.25" data-k="landRate"><em>% לשנה</em></div><small>הקרקע משולמת בהתחלה ונושאת ריבית (או עלות הון עצמי).</small></label>
+              <label class="fld"><span>משך הפרויקט</span><div class="in"><input type="number" step="0.5" data-k="years"><em>שנים</em></div><small>מרכישת הקרקע ועד מכירת הדירות.</small></label>
+              <label class="fld"><span>ערבויות, ביטוח ומשפטי</span><div class="in"><input type="number" step="0.5" data-k="leg"><em>% מההכנסות</em></div><small>ערבויות חוק המכר, ביטוחים, עו"ד ורישום.</small></label>
               <label class="fld"><span>היטל השבחה צפוי</span><div class="in"><input type="number" data-k="bett"><em>₪</em></div><small>בדרך כלל 50% מעליית השווי בגלל תכנית. לברר מול הוועדה המקומית או שמאי.</small></label>
               <label class="fld"><span>מס רכישה על קרקע</span><div class="in"><input type="number" step="0.5" data-k="tax"><em>%</em></div><small>6% על קרקע. אפשר החזר של 1% אם ניתן היתר לבניית מגורים תוך 24 חודשים.</small></label>
               <label class="fld"><span>רווח יזמי נדרש</span><div class="in"><input type="number" step="0.5" data-k="profit"><em>% על העלויות</em></div><small>בנקים דורשים בדרך כלל 15%–20%.</small></label>
@@ -1965,7 +1977,7 @@ function setMode(m){document.body.classList.toggle('quickmode',m==='quick');docu
 $$('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 
 /* ================= DEVELOPER MODE ================= */
-const DDEF={city:'',hood:'',plot:1000,ask:'',units:24,unitSize:110,gross:1.35,comm:0,commP:0,P:'',vatIncl:true,vat:18,cb:7500,park:1.5,cp:150000,lev:600,plan:6,sup:4,mkt:2.5,fin:5,bett:0,tax:6,profit:15,share:25,cash:0,ownerVat:true,checks:{},name:'',id:''};
+const DDEF={city:'',hood:'',plot:1000,ask:'',units:24,unitSize:110,gross:1.35,comm:0,commP:0,P:'',vatIncl:true,vat:18,cb:7500,park:1.5,cp:150000,lev:600,plan:6,sup:4,mkt:2.5,fin:4,leg:2.5,landRate:6.5,years:3.5,basis:'reg2mkt',areaAdj:10,bett:0,tax:6,profit:15,share:25,cash:0,ownerVat:true,checks:{},name:'',id:''};
 let D={...DDEF,...(LS.get('ms.dev')||{})};D.checks=D.checks||{};
 S.projects=LS.get('ms.projects')||{};
 let devStep='area';
@@ -1986,22 +1998,25 @@ const DevEngine={
     const pp=a=>Engine.q(a.map(r=>r.price/r.area),.5);
     return{n:rec.length,nNew:nw.length,newMed,oldMed,premium,suggested,basis,last12:last.length,prev12:prev.length,yoy:last.length>=5&&prev.length>=5?pp(last)/pp(prev)-1:null,mix,mixNew:src===nw,newSize:Engine.q(nw.map(r=>r.area),.5),ref}},
   base(d){const vatF=d.vatIncl?1+v(d.vat)/100:1,sell=v(d.units)*v(d.unitSize);
-    const resG=sell*v(d.P),commG=v(d.comm)*v(d.commP),rev=(resG+commG)/vatF,resRev=resG/vatF,commRev=commG/vatF;
+    const Pe=v(d.P)/(d.basis==='reg2mkt'?1+v(d.areaAdj)/100:1);
+    const resG=sell*Pe,commG=v(d.comm)*v(d.commP),rev=(resG+commG)/vatF,resRev=resG/vatF,commRev=commG/vatF;
     const grossB=(sell+v(d.comm))*(v(d.gross)||1);
     const struct=grossB*v(d.cb),parking=v(d.units)*v(d.park)*v(d.cp),levies=grossB*v(d.lev),build=struct+parking+levies;
     const soft=(struct+parking)*(v(d.plan)+v(d.sup))/100;
     return{vatF,sell,rev,resRev,commRev,grossB,struct,parking,levies,build,soft}},
-  residual(d,over){d={...d,...(over||{})};const b=this.base(d),mkt=b.rev*v(d.mkt)/100,C0=b.build+b.soft+mkt+v(d.bett);
-    const p=v(d.profit)/100,f=v(d.fin)/100,t=v(d.tax)/100;const L=(b.rev/((1+p)*(1+f))-C0)/(1+t);
-    const r={...b,mkt,C0,L,p,f,t,landTax:L*t,finance:(L*(1+t)+C0)*f};r.profitAmt=b.rev-(L*(1+t)+C0)*(1+f);
-    const A=v(d.ask);if(A>0){const TC=(A*(1+t)+C0)*(1+f);r.askProfit=b.rev-TC;r.askPct=r.askProfit/TC}
+  residual(d,over){d={...d,...(over||{})};const b=this.base(d),mkt=b.rev*v(d.mkt)/100,leg=b.rev*v(d.leg)/100,C0=b.build+b.soft+mkt+leg+v(d.bett);
+    const p=v(d.profit)/100,f=v(d.fin)/100,t=v(d.tax)/100,rl=v(d.landRate)/100*v(d.years);
+    const L=(b.rev/(1+p)-C0*(1+f))/((1+t)*(1+rl));
+    const r={...b,mkt,leg,C0,L,p,f,t,rl,landTax:L*t,landFin:L*(1+t)*rl,buildFin:C0*f};r.finance=r.landFin+r.buildFin;
+    r.TC=L*(1+t)*(1+rl)+C0*(1+f);r.profitAmt=b.rev-r.TC;
+    const A=v(d.ask);if(A>0){const TC=A*(1+t)*(1+rl)+C0*(1+f);r.askProfit=b.rev-TC;r.askPct=r.askProfit/TC}
     return r},
   combo(d,sharePct){const s=(sharePct??v(d.share))/100,b=this.base(d),f=v(d.fin)/100,t=v(d.tax)/100;
-    const devRev=b.resRev*(1-s)+b.commRev,mkt=devRev*v(d.mkt)/100;
+    const devRev=b.resRev*(1-s)+b.commRev,mkt=devRev*v(d.mkt)/100,leg=devRev*v(d.leg)/100;
     const resFrac=b.grossB?(b.sell*(v(d.gross)||1))/b.grossB:1;
     const ownerVat=d.ownerVat?(b.build+b.soft)*resFrac*s*v(d.vat)/100:0;
     const landEq=b.resRev*s,landTax=landEq*t;
-    const pre=b.build+b.soft+mkt+v(d.bett)+ownerVat+landTax+v(d.cash),fin=pre*f,C=pre+fin,profit=devRev-C;
+    const pre=b.build+b.soft+mkt+leg+v(d.bett)+ownerVat+landTax+v(d.cash),fin=pre*f,C=pre+fin,profit=devRev-C;
     return{s,devRev,mkt,ownerVat,landEq,landTax,fin,C,profit,pct:C?profit/C:0,ownerUnits:v(d.units)*s,b}},
   maxShare(d){const p=v(d.profit)/100;if(this.combo(d,0).pct<p)return null;let lo=0,hi=95;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(this.combo(d,m).pct>=p)lo=m;else hi=m}return lo}
 };
@@ -2055,20 +2070,26 @@ function devArea(){const el=$('#dv-area');if(!D.city){el.innerHTML='<div class="
      ${(()=>{const pts=S.deals.filter(r=>nrm(r.city)===nrm(D.city)&&(!D.hood||nrm(r.hood)===nrm(D.hood))&&hasXY(r));let bb=null;pts.forEach(r=>{bb=bb?[Math.min(bb[0],r.lng),Math.min(bb[1],r.lat),Math.max(bb[2],r.lng),Math.max(bb[3],r.lat)]:[r.lng,r.lat,r.lng,r.lat]});return plansCard(bb?plansIn(bb):[],pts.slice(0,3000),'תכניות רשמיות באזור (XPLAN)')})()}
      <h4>תכניות שסימנת באזור</h4>${plans.length?plans.map(p=>`<div class="note"><b>${esc(p.scope==='street'?'רחוב '+p.value:'גוש '+p.value)} · ${esc(p.landUse)}</b><span>${esc(p.type)} · ${esc(p.status)}${p.plan?' · '+esc(p.plan):''}${p.note?' · '+esc(p.note):''}</span></div>`).join(''):'<p class="hint" style="margin:0">עדיין לא סימנת תכניות לאזור הזה. בדוק ב-XPLAN והוסף אותן במצב המקצועי, בחלק "תכנון וייעודי קרקע".</p>'}
      <p style="display:flex;gap:12px;flex-wrap:wrap;margin:0"><a class="gm" href="https://ags.iplan.gov.il/xplan/" target="_blank" rel="noopener">XPLAN</a>${gmA((D.hood?D.hood+', ':'')+D.city,'GovMap')}</p></div></div>`;
-  $('#dv-use').onclick=()=>{if(A.suggested)D.P=Math.round(A.suggested/100)*100;if(A.newSize)D.unitSize=Math.round(A.newSize);devSave();devFill();setStep('land');toast('המחיר וגודל הדירה הועברו למחשבון')};
+  $('#dv-use').onclick=()=>{if(A.suggested)D.P=Math.round(A.suggested/100)*100;D.basis=A.newSize?'same':'reg2mkt';D.fromDeals=!!A.newSize;if(A.newSize)D.unitSize=Math.round(A.newSize);devSave();devFill();setStep('land');toast('המחיר וגודל הדירה הועברו למחשבון')};
   return A}
 function devLand(){const r=DevEngine.residual(D),el=$('#dv-land');
   if(!v(D.P)||!v(D.units)){el.innerHTML='<div class="dcard"><h3>חסרים נתונים</h3><p style="margin:0">הזן מספר יחידות דיור ומחיר מכירה (או העבר אותו מבדיקת האזור).</p></div>';return r}
-  const parts=[['קרקע + מס רכישה',r.L*(1+r.t),'#5E7F66'],['בנייה וחניה',r.struct+r.parking,'#2E3A32'],['אגרות והיטלים',r.levies+v(D.bett),'#8A8D91'],['תכנון, פיקוח, שיווק',r.soft+r.mkt,'#CFC7B6'],['מימון',r.finance,'#B07A2A'],['רווח יזמי',r.profitAmt,'#C9A66B']];
+  const parts=[['קרקע + מס רכישה',r.L*(1+r.t),'#5E7F66'],['בנייה וחניה',r.struct+r.parking,'#2E3A32'],['אגרות והיטלים',r.levies+v(D.bett),'#8A8D91'],['תכנון, פיקוח, שיווק',r.soft+r.mkt,'#CFC7B6'],['ערבויות, ביטוח ומשפטי',r.leg,'#A39A86'],['מימון',r.finance,'#B07A2A'],['רווח יזמי',r.profitAmt,'#C9A66B']];
   const tot=parts.reduce((a,p)=>a+Math.max(0,p[1]),0)||1,pc1=x=>(Math.max(0,x)/tot*100);
   let verdict='';if(r.askPct!=null){const diff=v(D.ask)/r.L-1;verdict=r.L<=0?'<div class="verdict bad">הפרויקט לא מחזיק את הרווח הנדרש גם בקרקע בחינם.</div>':`<div class="verdict ${r.askPct>=r.p?'good':r.askPct>=r.p*.6?'mid':'bad'}"><b>במחיר המבוקש (${mil(v(D.ask))})</b> הרווח הצפוי הוא ${dpct(r.askPct)} על העלויות, מול יעד של ${v(D.profit)}%. המחיר המבוקש ${diff>0?'גבוה':'נמוך'} ב-${Math.abs(diff*100).toFixed(1)}% מהערך המחושב.</div>`}
   const steps=[-10,-5,0,5,10];const cell=(dp,dc)=>DevEngine.residual(D,{P:v(D.P)*(1+dp/100),cb:v(D.cb)*(1+dc/100)}).L;
   const grid=steps.map(dp=>steps.map(dc=>cell(dp,dc))),base=r.L,mxd=Math.max(...grid.flat().map(x=>Math.abs(x-base)),1);
   const shade=x=>{if(x<=0)return'background:rgb(155 44 44/.16);color:var(--red)';const t=(x-base)/mxd;return t>=0?`background:rgb(94 127 102/${(t*.45).toFixed(2)})`:`background:rgb(176 122 42/${(-t*.45).toFixed(2)})`};
+  const L1=DevEngine.residual(D,{P:v(D.P)*1.01}).L,lev=r.L>0?(L1/r.L-1)*100:null,share=r.rev?r.L*(1+r.t)/r.rev:0;
+  const warns=[];if(!v(D.bett))warns.push('<b>היטל השבחה = 0.</b> אם חלה על המגרש תכנית שמשביחה אותו, ההיטל יכול להגיע למיליונים ולהוריד את ערך הקרקע באותו סכום. כדאי לברר מול הוועדה המקומית.');
+  if(D.basis==='same'&&!D.fromDeals)warns.push('המחיר והגודל מוגדרים "מאותו מקור". אם המחיר הגיע מעסקאות רשות המסים והגודל הוא שיווקי, בחר את האפשרות הראשונה כדי לא לנפח את ההכנסות.');
+  if(lev!=null&&lev>=8)warns.push(`<b>רגישות גבוהה:</b> כל 1% במחיר המכירה משנה את ערך הקרקע בכ-${lev.toFixed(0)}%. טעות קטנה במחיר תשנה את התוצאה מאוד.`);
   el.innerHTML=`<div class="dcard lres">
     <div class="big lhero"><div class="l">המחיר המקסימלי לקרקע</div><div class="v n">${r.L>0?mil(r.L):'אין כדאיות'}</div>
       ${r.L>0?`<div class="lmini"><span><b class="n">${N(r.L/v(D.units))} ₪</b>ליחידת דיור</span><span><b class="n">${N(r.L/(v(D.plot)/1000||1))} ₪</b>לדונם</span><span><b class="n">${mil(r.profitAmt)}</b>רווח יזמי (${v(D.profit)}%)</span></div>`:'<div>גם קרקע בחינם לא מספיקה לרווח הנדרש</div>'}</div>
     ${verdict}
+    <div class="lchk"><span><b class="n">${(share*100).toFixed(1)}%</b>חלק הקרקע (כולל מס) מההכנסות</span><span><b class="n">${lev!=null?lev.toFixed(1)+'%':'—'}</b>שינוי בערך הקרקע על כל 1% במחיר</span><span><b class="n">${mil(r.finance)}</b>מימון: קרקע ${mil(r.landFin)} · בנייה ${mil(r.buildFin)}</span></div>
+    ${warns.length?`<div class="lwarn">${warns.map(w=>`<p>${w}</p>`).join('')}</div>`:''}
     <div><h4 class="lh">לאן הולך כל שקל מההכנסות</h4>
     <div class="stack lstack" role="img" aria-label="חלוקת ההכנסות">${parts.map(p=>{const w=pc1(p[1]);return`<i style="width:${w.toFixed(2)}%;background:${p[2]}" title="${p[0]}: ${w.toFixed(0)}%">${w>=9?`<em style="color:${['#CFC7B6','#C9A66B'].includes(p[2])?'#24271F':'#fff'}">${w.toFixed(0)}%</em>`:''}</i>`}).join('')}</div>
     <table class="brk"><tbody>${parts.map(p=>`<tr><td><i style="background:${p[2]}"></i>${p[0]}</td><td class="n">${money(p[1])}</td><td class="n pc">${pc1(p[1]).toFixed(1)}%</td></tr>`).join('')}</tbody>
@@ -2113,7 +2134,7 @@ $('#pj-del').onclick=async()=>{if(!D.id||!S.projects[D.id]){toast('הפרויק�
   await delDoc('projects',D.id);b.dataset.arm='';b.textContent='מחק';D={...D,id:'',name:''};devSave();devFill();toast('הפרויקט נמחק')};
 $('#pj-xls').onclick=async()=>{if(typeof XLSX==='undefined'){toast('ספריית Excel לא נטענה');return}
   const r=DevEngine.residual(D),c=DevEngine.combo(D),mx=DevEngine.maxShare(D);const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
-  const lab={plot:'שטח מגרש (מ"ר)',ask:'מחיר מבוקש (₪)',units:'יח"ד',unitSize:'גודל דירה (מ"ר)',gross:'מקדם שטח בנוי',comm:'מסחר (מ"ר)',commP:'מחיר מסחר ₪/מ"ר',P:'מחיר מכירה ₪/מ"ר',vat:'מע"מ %',cb:'עלות בנייה ₪/מ"ר',park:'חניות ליח"ד',cp:'עלות חניה ₪',lev:'אגרות ₪/מ"ר',plan:'תכנון %',sup:'פיקוח %',mkt:'שיווק %',fin:'מימון %',bett:'היטל השבחה ₪',tax:'מס רכישה %',profit:'רווח יעד %',share:'חלק בעלים %',cash:'תשלום לבעלים ₪'};
+  const lab={plot:'שטח מגרש (מ"ר)',ask:'מחיר מבוקש (₪)',units:'יח"ד',unitSize:'גודל דירה (מ"ר)',gross:'מקדם שטח בנוי',comm:'מסחר (מ"ר)',commP:'מחיר מסחר ₪/מ"ר',P:'מחיר מכירה ₪/מ"ר',vat:'מע"מ %',cb:'עלות בנייה ₪/מ"ר',park:'חניות ליח"ד',cp:'עלות חניה ₪',lev:'אגרות ₪/מ"ר',plan:'תכנון %',sup:'פיקוח %',mkt:'שיווק %',fin:'מימון בנייה %',landRate:'ריבית קרקע % לשנה',years:'משך פרויקט (שנים)',leg:'ערבויות, ביטוח ומשפטי %',basis:'מקור מחיר/גודל',areaAdj:'פער שטח שיווקי/רשום %',bett:'היטל השבחה ₪',tax:'מס רכישה %',profit:'רווח יעד %',share:'חלק בעלים %',cash:'תשלום לבעלים ₪'};
   const a1=[['פרויקט',D.name||''],['מיקום',(D.hood?D.hood+', ':'')+D.city],['הופק',new Date().toLocaleString('he-IL')],[],['הנחות'],...Object.entries(lab).map(([k,l])=>[l,D[k]]),[],
    ['תוצאות – שיטת החילוץ'],['הכנסות ללא מע"מ',Math.round(r.rev)],['עלויות ללא קרקע',Math.round(r.C0)],['מחיר מקסימלי לקרקע',Math.round(r.L)],['ליחידת דיור',Math.round(r.L/(v(D.units)||1))],['לדונם',Math.round(r.L/((v(D.plot)/1000)||1))],
    ['רווח במחיר המבוקש %',r.askPct==null?'':+(r.askPct*100).toFixed(1)],[],['תוצאות – קומבינציה'],['רווח %',+(c.pct*100).toFixed(1)],['רווח ₪',Math.round(c.profit)],['חלק בעלים מקסימלי %',mx==null?'':+mx.toFixed(1)],[],['הערכה ראשונית בלבד – אינה מחליפה שמאי, עו"ד ויועץ מס']];
