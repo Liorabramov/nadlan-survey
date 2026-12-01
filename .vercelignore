@@ -1,0 +1,8 @@
+# Vercel publishes only the app itself; server code stays out of the website
+.github
+supabase
+worker
+README.md
+*.bat
+keys.txt
+.sync

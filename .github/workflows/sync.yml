@@ -1,0 +1,64 @@
+name: עדכון נתונים לילי
+
+on:
+  schedule:
+    - cron: "23 0 * * *"        # every night, ~02:23-03:23 Israel time
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: "ערים מופרדות בפסיק (ריק = המשך הסבב הארצי)"
+        required: false
+        default: ""
+      minutes:
+        description: "זמן מקסימלי בדקות"
+        required: false
+        default: "50"
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CITIES: ${{ inputs.cities }}
+      MINUTES: ${{ inputs.minutes || '50' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore progress from earlier runs
+        uses: actions/cache/restore@v4
+        with:
+          path: .sync
+          key: sync-state-${{ github.run_id }}
+          restore-keys: sync-state-
+
+      - name: Create or update the database tables
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "DATABASE_URL secret not set - skipping schema step"; exit 0; fi
+          command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f supabase/schema.sql
+
+      - name: Download deals and plans into the database
+        run: |
+          if [ -n "$CITIES" ]; then
+            python worker/sync.py --cities "$CITIES" --max-minutes "$MINUTES"
+          else
+            python worker/sync.py --rotate --max-minutes "$MINUTES"
+          fi
+
+      - name: Save progress for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .sync
+          key: sync-state-${{ github.run_id }}
