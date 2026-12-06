@@ -699,6 +699,52 @@ body.deckmode{overflow:hidden}
 .hft td{white-space:nowrap}.hft tbody tr:hover td{background:rgb(94 127 102/.06)}
 .qback{margin-bottom:-6px}
 @media (max-width:760px){.hft th:nth-child(6),.hft td:nth-child(6),.hft th:nth-child(8),.hft td:nth-child(8){display:none}.tklab{display:none}}
+
+/* ===== v22: two-tile layout ===== */
+#rail,#railBg,header.top,#quick{display:none!important}
+body{padding-inline-start:0!important}
+body.startmode .app,body.startmode .proonly,body.startmode #dev,body.startmode #broker{display:none!important}
+body:not(.startmode) #start{display:none}
+body.signmode #appbar,body.signmode #start{display:none!important}
+#appbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,32px);background:#2E3A32;color:#f1f0ee;box-shadow:0 2px 12px rgb(0 0 0/.18)}
+.ab-brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 4px;border-radius:999px}
+.ab-brand .tab{width:6px;height:26px;border-radius:3px;background:#C9A66B}.ab-brand b{font-size:17px;font-weight:800;white-space:nowrap}
+.ab-seg{margin-inline:auto;display:flex;background:rgb(255 255 255/.1);border-radius:999px;padding:4px;gap:4px}
+.ab-seg button{display:flex;align-items:center;gap:8px;border:0;background:none;color:#f1f0ee;font:inherit;font-weight:700;font-size:15px;padding:8px 20px;border-radius:999px;cursor:pointer;min-height:40px}
+.ab-seg button svg,.st-tile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ab-seg button[aria-current=page]{background:#C9A66B;color:#24271F}
+.ab-seg button:not([aria-current]):hover{background:rgb(255 255 255/.1)}
+.ab-menu{position:relative}
+.ab-gear{width:42px;height:42px;border-radius:50%;border:1px solid rgb(255 255 255/.2);background:none;color:#f1f0ee;display:grid;place-items:center;cursor:pointer}
+.ab-gear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.ab-pop[hidden]{display:none!important}
+.ab-pop{position:absolute;inset-inline-end:0;top:calc(100% + 8px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 14px 40px rgb(0 0 0/.25);padding:8px;min-width:230px;display:grid;gap:4px;z-index:70}
+.ab-pop button{text-align:start;border:0;background:none;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}.ab-pop button:hover{background:var(--panel)}.ab-pop button.warn{color:var(--red)}
+.ab-src{margin:4px 12px 6px;color:var(--mute);font-size:12.5px;line-height:1.4}
+#start{min-height:calc(100vh - 62px);background:#F5F2EB;display:grid;place-items:start center}
+.st-wrap{width:min(980px,100%);padding:clamp(28px,6vh,72px) clamp(16px,4vw,40px) 40px;display:grid;gap:16px}
+.st-kick{margin:0;color:#5E7F66;font-weight:800;font-size:15px}
+.st-h{margin:0;font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em;color:#24271F}
+.st-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.st-tile{display:grid;gap:10px;align-content:space-between;text-align:start;min-height:230px;padding:24px 26px;border:0;border-radius:22px;cursor:pointer;font:inherit;color:#fff;box-shadow:0 10px 30px rgb(46 58 50/.18);transition:transform .15s ease,box-shadow .15s ease}
+.st-tile.br{background:#2E3A32}.st-tile.dv{background:#5E7F66}
+.st-tile svg{width:44px;height:44px;padding:10px;border-radius:14px;background:rgb(255 255 255/.12);stroke-width:1.6}
+.st-tile.br svg{color:#C9A66B}
+.st-tile b{font-size:clamp(26px,3vw,34px);font-weight:800}.st-tile span{font-size:15.5px;line-height:1.5;color:rgb(255 255 255/.82);max-width:36ch}
+.st-tile em{font-style:normal;font-weight:700;justify-self:start;background:rgb(255 255 255/.14);padding:6px 16px;border-radius:999px;font-size:14px}
+.st-tile:hover,.st-tile:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px rgb(46 58 50/.26)}
+.st-sub{margin:14px 0 0;color:#6B6F66;font-weight:700;font-size:14px}
+.st-pills{display:flex;flex-wrap:wrap;gap:8px}
+.st-pills button{border:1px solid #E2DCCF;background:#fff;color:#24271F;border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer;min-height:42px}
+.st-pills button:hover,.st-pills button:focus-visible{border-color:#5E7F66;color:#3F5A47}
+.st-foot{margin:18px 0 0;color:#6B6F66;font-size:13px}
+@media(prefers-reduced-motion:reduce){.st-tile{transition:none}.st-tile:hover{transform:none}}
+@media(max-width:700px){.st-tiles{grid-template-columns:1fr}.st-tile{min-height:170px}.ab-brand b{display:none}.ab-seg{margin-inline:0;flex:1;justify-content:center}.ab-seg button{padding:8px 14px}}
+/* pill buttons everywhere */
+.btn{border-radius:999px!important;padding-inline:18px}
+.btn.sm{padding-inline:12px}
+.steps button{border-radius:999px!important}
+.dcard{border-radius:18px}
 </style>
 </head>
 <body class="quickmode">
@@ -725,6 +771,30 @@ body.deckmode{overflow:hidden}
   <p class="rfoot">הערכה ראשונית בלבד – אינה מחליפה שמאי, עו"ד ויועץ מס.</p>
 </nav>
 <div id="railBg"></div>
+<header id="appbar">
+  <button type="button" class="ab-brand" data-go="start" aria-label="למסך הפתיחה"><span class="tab"></span><b>נדל"ן למתווכים ויזמים</b></button>
+  <div class="ab-seg" role="group" aria-label="תחום"><button type="button" data-go="broker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h3"/></svg>תיווך</button><button type="button" data-go="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l5-4 5 4v11M15 21V8l4-3v16"/><path d="M8 14h4M8 17h4"/></svg>יזמות</button></div>
+  <div class="ab-menu"><button type="button" class="ab-gear" id="abGear" aria-haspopup="true" aria-expanded="false" aria-label="הגדרות ונתונים"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+    <div class="ab-pop" id="abPop" hidden><p class="ab-src" id="abSrc"></p><button type="button" data-ab="import">ייבוא קבצים</button><button type="button" data-ab="clear" class="warn" id="abClear">ניקוי נתונים</button></div></div>
+</header>
+<section id="start">
+  <div class="st-wrap">
+    <p class="st-kick">כלי עבודה למתווכים ויזמים</p>
+    <h1 class="st-h">במה עובדים היום?</h1>
+    <div class="st-tiles">
+      <button type="button" class="st-tile br" data-go="broker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h3"/></svg><b>תיווך</b><span>הזמנת שירותי תיווך, חתימה בקישור, השוואת עסקאות ומצגת ללקוח</span><em>כניסה ←</em></button>
+      <button type="button" class="st-tile dv" data-go="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l5-4 5 4v11M15 21V8l4-3v16"/><path d="M8 14h4M8 17h4"/></svg><b>יזמות</b><span>בדיקת אזור, ערך קרקע, דוח אפס, קומבינציה ונכס מניב</span><em>כניסה ←</em></button>
+    </div>
+    <p class="st-sub">קיצורים</p>
+    <div class="st-pills">
+      <button type="button" data-go="broker:new">הזמנה חדשה</button><button type="button" data-go="broker:list">ההזמנות שלי</button>
+      <button type="button" data-go="dev:area">בדיקת אזור</button><button type="button" data-go="dev:land">ערך קרקע</button><button type="button" data-go="dev:zero">דוח אפס</button>
+      <button type="button" data-go="dev:combo">קומבינציה</button><button type="button" data-go="dev:yield">נכס מניב</button><button type="button" data-go="dev:hub">אתרי תכנון</button>
+    </div>
+    <p class="st-foot">הערכה ראשונית בלבד – אינה מחליפה שמאי, עו"ד ויועץ מס.</p>
+  </div>
+</section>
+
 
 <header class="top bp">
   <button type="button" id="menuBtn" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
@@ -872,8 +942,8 @@ body.deckmode{overflow:hidden}
 <section id="deck" tabindex="-1" aria-label="מצגת"></section>
 <section id="dev">
   <div class="devhero bp">
-    <h2>מצב יזם – קרקע וקומבינציה</h2>
-    <p>ארבעה צעדים: בודקים את השוק באזור, מחשבים כמה שווה הקרקע, בודקים עסקת קומבינציה, ועוברים על אתרי התכנון ורשימת הבדיקות לפני חתימה.</p>
+    <h2>יזמות</h2>
+    <p>בודקים את השוק באזור, מחשבים כמה שווה הקרקע, מוציאים דוח אפס, בודקים קומבינציה או נכס מניב, ועוברים על אתרי התכנון לפני חתימה.</p>
     <div class="devbar">
       <input type="text" id="pj-name" placeholder="שם הפרויקט, לדוגמה: מגרש ברחוב הזית" aria-label="שם הפרויקט">
       <button class="btn pri" type="button" id="pj-save">שמור פרויקט</button>
@@ -2065,7 +2135,7 @@ $('#q-rooms').addEventListener('change',runQuick);
 const _qToProUnused=()=>{const q=readQ();if(q.city&&[...$('#f-city').options].some(o=>o.value===q.city)){$('#f-city').value=q.city;fillHoods();$$('#f-hoods input').forEach(i=>i.checked=!!q.hood&&i.value===q.hood)}
   $('#f-street').value=q.street;$('#f-rmin').value=q.rooms!=null?String(q.rooms>=6?6:q.rooms):'';$('#f-rmax').value=q.rooms!=null&&q.rooms<6?String(q.rooms):'';
   if(q.rooms!=null)$('#s-rooms').value=q.rooms;if(q.area)$('#s-area').value=q.area;setMode('pro')};
-function setMode(m){document.body.classList.toggle('quickmode',m==='quick');document.body.classList.toggle('devmode',m==='dev');document.body.classList.toggle('brokermode',m==='broker');$$('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));LS.set('ms.mode',m);if(m==='pro'){compute();requestAnimationFrame(drawChart)}else if(m==='dev'){if(!D.city&&S.deals.length){D.city=$('#q-city').value||S.deals[0].city;D.hood=$('#q-hood').value||''}devFill();renderDev();setStep(LS.get('ms.devStep')||'area')}else if(m==='broker'){brFill();setBrTab(LS.get('ms.brTab')||'new')}else{fillDL();runQuick()};railSync()}
+function setMode(m){if(m==='quick'||m==='pro')m='start';document.body.classList.toggle('startmode',m==='start');document.body.classList.toggle('quickmode',m==='quick');document.body.classList.toggle('devmode',m==='dev');document.body.classList.toggle('brokermode',m==='broker');$$('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));LS.set('ms.mode',m);if(m==='pro'){compute();requestAnimationFrame(drawChart)}else if(m==='dev'){if(!D.city&&S.deals.length){D.city=$('#q-city').value||S.deals[0].city;D.hood=$('#q-hood').value||''}devFill();renderDev();setStep(LS.get('ms.devStep')||'area')}else if(m==='broker'){brFill();setBrTab(LS.get('ms.brTab')||'new')}else if(m==='start'){}else{fillDL();runQuick()};railSync()}
 $$('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 
 /* ================= DEVELOPER MODE ================= */
@@ -2811,8 +2881,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-fc]');if(t
 $('#tkPause').onclick=()=>{const p=$('#ticker').classList.toggle('paused');$('#tkPause').setAttribute('aria-pressed',p);$('#tkPause').setAttribute('aria-label',p?'הפעל את הגלילה':'עצור את הגלילה');$('#tkPause').textContent=p?'▶':'❚❚'};
 $('#qf').addEventListener('change',e=>{if(e.target.id!=='q-smart')QHOME=false});
 
+
+/* ================= APP BAR + START (v22) ================= */
+function goTo(g){const [m,st]=g.split(':');setMode(m);if(m==='dev'&&st)setStep(st);if(m==='broker'&&st)setBrTab(st);window.scrollTo({top:0});abSync()}
+function abSync(){const b=document.body.classList,m=b.contains('devmode')?'dev':b.contains('brokermode')?'broker':'start';
+  $$('#appbar .ab-seg [data-go]').forEach(x=>x.dataset.go===m?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
+document.addEventListener('click',e=>{const g=e.target.closest('#appbar [data-go],#start [data-go]');if(g){goTo(g.dataset.go);return}
+  const gear=e.target.closest('#abGear');const pop=$('#abPop');
+  if(gear){const o=pop.hidden;pop.hidden=!o;gear.setAttribute('aria-expanded',o);if(o)$('#abSrc').textContent=$('#srcLine').textContent||'';return}
+  const a=e.target.closest('[data-ab]');if(a){if(a.dataset.ab==='import'){pop.hidden=true;$('#bImport').click()}else{$('#bClear').click();a.textContent=$('#bClear').textContent}return}
+  if(!e.target.closest('#abPop')&&!pop.hidden){pop.hidden=true;$('#abGear').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#abPop').hidden){$('#abPop').hidden=true;$('#abGear').focus()}});
 /* ================= SIDE RAIL ================= */
-function railSync(){const m=document.body.classList.contains('quickmode')?'quick':document.body.classList.contains('devmode')?'dev':document.body.classList.contains('brokermode')?'broker':'pro';
+function railSync(){try{abSync()}catch(e){}const m=document.body.classList.contains('quickmode')?'quick':document.body.classList.contains('devmode')?'dev':document.body.classList.contains('brokermode')?'broker':'pro';
   $$('#rail [data-go]').forEach(b=>{const g=b.dataset.go,on=g===m||(m==='dev'&&g==='dev:'+devStep);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
 const railOpen=o=>{$('#rail').classList.toggle('open',o);$('#railBg').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',o);if(o)($('#rail [aria-current=page]')||$('#rail button')).focus()};
 $('#menuBtn').onclick=()=>railOpen(true);$('#railClose').onclick=()=>{railOpen(false);$('#menuBtn').focus()};$('#railBg').onclick=()=>railOpen(false);
@@ -2840,7 +2921,7 @@ compute();renderTemplates();renderSrc();
 {const lq=LS.get('ms.quick');const q=lq&&lq.city?lq:(S.sample?{city:'חדרה',hood:'שכונת הפארק',street:'',rooms:4,area:105}:{city:(S.deals[0]||{}).city||'',hood:'',street:'',rooms:null,area:null});
  $('#q-city').value=q.city||'';$('#q-hood').value=q.hood||'';$('#q-street').value=q.street||'';$('#q-area').value=q.area||'';
  const ri=$$('#q-rooms input').find(i=>i.value===(q.rooms==null?'':String(q.rooms)));if(ri)ri.checked=true;
- setMode(['dev','broker'].includes(LS.get('ms.mode'))?LS.get('ms.mode'):'quick')}
+ setMode('start')}
 const openSignHash=()=>{if(location.hash.startsWith('#sign='))unpack(location.hash.slice(6)).then(p=>renderSign(p)).catch(()=>{document.body.classList.add('signmode');$('#sign').innerHTML='<div class="sgw sgbody"><div class="dcard"><h3>הקישור לא תקין</h3><p>ייתכן שהקישור נחתך בהעתקה. בקש/י מהמתווך לשלוח אותו שוב.</p></div></div>'})};
 openSignHash();window.addEventListener('hashchange',openSignHash);
 renderTicker();if(QHOME&&document.body.classList.contains('quickmode'))renderHome();
