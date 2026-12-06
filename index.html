@@ -675,16 +675,42 @@ body.deckmode{overflow:hidden}
 .ztable tr.ztot td{font-weight:800;font-size:17px;border-bottom:0}.ztable tr.ztot.pos td{color:var(--ok)}.ztable tr.ztot.neg td{color:var(--red)}
 @media(max-width:900px){.zgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ztable{font-size:13.5px}.ztable th:nth-child(3),.ztable td:nth-child(3){display:none}}
+
+/* ===== v21: home ===== */
+.ticker{display:flex;align-items:stretch;background:#263029;color:#f1f0ee;border-top:1px solid rgb(255 255 255/.08);overflow:hidden;font-size:14px}
+.tklab{flex:none;display:grid;place-items:center;padding:0 16px;background:var(--cu);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.tkview{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tktrack{display:flex;width:max-content;animation:tk 110s linear infinite}
+.tkg{display:flex;gap:6px;padding:8px 6px}
+.ticker:hover .tktrack,.ticker:focus-within .tktrack,.ticker.paused .tktrack{animation-play-state:paused}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.tk{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);color:inherit;border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit}
+.tk:hover,.tk:focus-visible{background:rgb(255 255 255/.14)}.tk b{color:var(--cu2);font-weight:800}.tk em{font-style:normal;color:rgb(241 240 238/.6);font-size:12.5px}.tk .tkp{font-weight:800}
+.tkpause{flex:none;background:none;border:0;border-inline-start:1px solid rgb(255 255 255/.12);color:#f1f0ee;width:44px;cursor:pointer;font-size:13px}
+@media (prefers-reduced-motion:reduce){.tktrack{animation:none}.tkview{overflow-x:auto}.tkg[aria-hidden]{display:none}.tkpause{display:none}}
+.home{display:grid;gap:18px}
+.htools{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.htool{display:grid;gap:4px;text-align:start;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow);border-top:4px solid var(--cu)}
+.htool:hover,.htool:focus-visible{border-color:var(--cu)}.htool b{font-size:16.5px;font-weight:800}.htool span{color:var(--mute);font-size:13.5px}
+.hfeed{gap:12px}.hfh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}.hfh h3{margin:0}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hc{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.hc[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff;font-weight:700}
+.hft td{white-space:nowrap}.hft tbody tr:hover td{background:rgb(94 127 102/.06)}
+.qback{margin-bottom:-6px}
+@media (max-width:760px){.hft th:nth-child(6),.hft td:nth-child(6),.hft th:nth-child(8),.hft td:nth-child(8){display:none}.tklab{display:none}}
 </style>
 </head>
 <body class="quickmode">
 <nav id="rail" aria-label="ניווט ראשי">
-  <div class="rb"><div class="tab"></div><div><b>סקר שוק נדל"ן</b><small id="railSrc"></small></div><button type="button" id="railClose" aria-label="סגור תפריט">✕</button></div>
-  <div class="rg" role="group" aria-labelledby="rg1"><h2 id="rg1">סקר שוק</h2>
-    <button type="button" data-go="quick"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>סקר מהיר<small>ממוצע למ"ר, עסקאות ומפה</small></span></button>
-    <button type="button" data-go="pro"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>מצב מקצועי<small>כיול, החרגות, גרף וטבלה</small></span></button>
+  <div class="rb"><div class="tab"></div><div><b>נדל"ן למתווכים ויזמים</b><small id="railSrc"></small></div><button type="button" id="railClose" aria-label="סגור תפריט">✕</button></div>
+  <div class="rg" role="group" aria-labelledby="rg1"><h2 id="rg1">ראשי</h2>
+    <button type="button" data-go="quick"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית<small>עסקאות אחרונות, חיפוש ושווי</small></span></button>
   </div>
-  <div class="rg" role="group" aria-labelledby="rg2"><h2 id="rg2">יזמות – קרקע וקומבינציה</h2>
+  <div class="rg" role="group" aria-labelledby="rg4"><h2 id="rg4">תיווך</h2>
+    <button type="button" data-go="broker"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h3"/><path d="M4 20c1.5-1 2.5-1 3.5 0"/></svg><span>הזמנת שירותי תיווך<small>טופס, חתימה בקישור והשוואה</small></span></button>
+  </div>
+  <div class="rg" role="group" aria-labelledby="rg2"><h2 id="rg2">יזמות</h2>
     <button type="button" data-go="dev:area"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>בדיקת אזור<small>מחירי חדש, תמהיל ותכניות</small></span></button>
     <button type="button" data-go="dev:land"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span>ערך הקרקע<small>שיטת החילוץ ורגישות</small></span></button>
     <button type="button" data-go="dev:zero"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>דוח אפס<small>הכנסות, הוצאות ורווח</small></span></button>
@@ -692,13 +718,8 @@ body.deckmode{overflow:hidden}
     <button type="button" data-go="dev:yield"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5M9 11h6"/></svg><span>נכס מניב<small>בנייה להשכרה: שכירות ותשואה</small></span></button>
     <button type="button" data-go="dev:hub"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span>אתרי תכנון ובדיקות<small>קישורים רשמיים וצ'ק-ליסט</small></span></button>
   </div>
-  <div class="rg" role="group" aria-labelledby="rg4"><h2 id="rg4">תיווך</h2>
-    <button type="button" data-go="broker"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h3"/><path d="M4 20c1.5-1 2.5-1 3.5 0"/></svg><span>הזמנת שירותי תיווך<small>טופס, חתימה בקישור והשוואה</small></span></button>
-  </div>
   <div class="rg" role="group" aria-labelledby="rg3"><h2 id="rg3">נתונים</h2>
     <button type="button" class="sub" data-act="import"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span>ייבוא קבצים</span></button>
-    <button type="button" class="sub" data-act="export"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 20h14"/></svg><span>ייצוא Excel</span></button>
-    <button type="button" class="sub" data-act="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg><span>העתקת טבלה</span></button>
     <button type="button" class="sub warn" data-act="clear"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="railClearT">ניקוי נתונים</span></button>
   </div>
   <p class="rfoot">הערכה ראשונית בלבד – אינה מחליפה שמאי, עו"ד ויועץ מס.</p>
@@ -707,8 +728,8 @@ body.deckmode{overflow:hidden}
 
 <header class="top bp">
   <button type="button" id="menuBtn" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
-  <div class="brand"><div class="tab"></div><div><h1>סקר שוק נדל"ן</h1><small id="srcLine">טוען נתונים…</small></div></div>
-  <div class="modes" role="tablist" aria-label="מצב תצוגה"><button role="tab" data-mode="quick" aria-selected="true">סקר מהיר</button><button role="tab" data-mode="pro" aria-selected="false">מצב מקצועי</button><button role="tab" data-mode="dev" aria-selected="false">מצב יזם</button></div>
+  <div class="brand"><div class="tab"></div><div><h1>נדל"ן למתווכים ויזמים</h1><small id="srcLine">טוען נתונים…</small></div></div>
+  <div class="modes" role="tablist" aria-label="מצב תצוגה"><button role="tab" data-mode="quick" aria-selected="true">דף הבית</button><button role="tab" data-mode="broker" aria-selected="false">תיווך</button><button role="tab" data-mode="dev" aria-selected="false">יזמות</button></div>
   <div class="actions">
     <button class="btn" id="bImport">ייבוא CSV / Excel / הדבקה</button>
     <button class="btn proonly" id="bExport">ייצוא Excel</button>
@@ -729,13 +750,13 @@ body.deckmode{overflow:hidden}
   <g stroke="rgb(201 166 107/.55)" stroke-dasharray="3 5"><path d="M20 299 v-40 M420 299 v-40 M20 270 h400"/></g>
 </svg>
 
-    <div><h2>סקר שוק מהיר</h2><p class="hint" style="font-size:15px">הזן מיקום ומספר חדרים, וקבל ממוצע וחציון למ"ר, עסקאות אחרונות והשוואה בין הרחוב, השכונה והעיר.</p></div>
+    <div><h2>עסקאות נדל"ן, בלי לחפש בעשרה אתרים</h2><p class="hint" style="font-size:15px">חפש רחוב או עיר וקבל את העסקאות שנעשו שם ושווי משוער לנכס. משם ממשיכים להזמנת תיווך, למצגת ללקוח או לבדיקת כדאיות.</p></div>
     <div class="smart" id="smart">
       <label for="q-smart" class="slab">כתובת, רחוב, שכונה או עיר. אפשר להוסיף מספר חדרים ושטח</label>
       <div class="sbox"><div class="sw">
         <input id="q-smart" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-sugg" aria-describedby="q-shelp" placeholder='לדוגמה: הרצל 12 חדרה 4 חד׳ 110 מ"ר' enterkeyhint="search" spellcheck="false" autocomplete="off">
         <ul id="q-sugg" role="listbox" aria-label="הצעות להשלמה" hidden></ul></div>
-        <button class="btn pri lg" type="submit">הצג סקר</button>
+        <button class="btn pri lg" type="submit">חפש</button>
         <button class="btn lg near" type="button" id="qNear" title="סקר ברדיוס 500 מ' סביב המיקום שלך"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>סביבי</button>
       </div>
       <p class="sr" id="q-shelp">בזמן ההקלדה מופיעות הצעות. חצים למעלה ולמטה לבחירה, Enter לאישור, Escape לסגירה.</p>
@@ -751,10 +772,14 @@ body.deckmode{overflow:hidden}
     </div>
     <div class="qopts"><label>חיפוש ברדיוס <select id="q-rad"><option value="">לפי שכונה</option><option value="250">250 מ' מהרחוב / השכונה</option><option value="500">500 מ'</option><option value="1000">1 ק"מ</option><option value="2000">2 ק"מ</option></select></label>
       <label><input type="checkbox" id="q-idx"> התאם עסקאות ישנות למחירי היום (מדד פנימי של העיר)</label></div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn lg" type="button" id="qToPro">פתח במצב מקצועי</button></div>
     </div></details>
     <datalist id="dl-city"></datalist><datalist id="dl-hood"></datalist><datalist id="dl-street"></datalist>
   </form>
+  <div class="ticker" id="ticker" role="region" aria-label="עסקאות אחרונות שהתבצעו" hidden>
+    <span class="tklab">עסקאות אחרונות</span>
+    <div class="tkview"><div class="tktrack" id="tkTrack"></div></div>
+    <button type="button" class="tkpause" id="tkPause" aria-pressed="false" aria-label="עצור את הגלילה">❚❚</button>
+  </div>
   <div class="qres" id="qres" aria-live="polite"></div>
 </section>
 
@@ -1835,7 +1860,7 @@ function applyParsed(p){
   const rr=p.rooms==null?null:p.rooms>=6?6:Math.round(p.rooms*2)/2;setRooms(rr!=null&&rr<2?2:rr);
   if($('#q-rad').value&&!p.street&&!p.hood)$('#q-rad').value='';fillDL()}
 let PU=[];
-async function smartSubmit(){clearTimeout(sgT);closeSugg();
+async function smartSubmit(){clearTimeout(sgT);closeSugg();QHOME=false;
   const txt=smartEl.value.trim();
   if(txt&&txt!==lastCanon){let p=parseSmart(txt);if(p.city&&needCity(p.city)){$('#qres').innerHTML=loadingHTML(p.city);await ensureCity(p.city);p=parseSmart(txt)}PU=p.unknown;
     if(!p.city){renderChips(readQ());$('#qres').innerHTML=`<div class="qempty"><h3 style="font-size:22px">לא זיהיתי עיר בחיפוש</h3><p style="margin:0">הוסף שם של עיר או בחר מההצעות שמופיעות בזמן ההקלדה. ערים שיש עליהן נתונים: ${esc([...new Set(S.deals.map(r=>r.city))].slice(0,12).join(', '))}.</p></div>`;return}
@@ -1876,7 +1901,7 @@ function suggest(){
   suggEl.innerHTML=sugg.map((e,i)=>`<li role="option" id="sg${i}" aria-selected="false" data-i="${i}"><span>${mk(e.label)}</span><span class="t">${T[e.t]}${e.t==='street'&&e.hint?' · '+esc(e.hint):''} · ${e.n} עסקאות</span></li>`).join('');
   suggEl.hidden=false;smartEl.setAttribute('aria-expanded','true')}
 function closeSugg(){suggEl.hidden=true;sugg=[];sel=-1;smartEl.setAttribute('aria-expanded','false');smartEl.removeAttribute('aria-activedescendant')}
-function pick(i){const e=sugg[i];if(!e)return;const p=parseSmart(smartEl.value),cq=readQ();if(p.rooms==null)p.rooms=cq.rooms;if(!p.area)p.area=cq.area;
+function pick(i){const e=sugg[i];if(!e)return;QHOME=false;const p=parseSmart(smartEl.value),cq=readQ();if(p.rooms==null)p.rooms=cq.rooms;if(!p.area)p.area=cq.area;
   p.city=e.city;p.hood=e.t==='hood'?e.hood:'';p.street=e.t==='street'?e.street:'';if(e.t!=='street')p.house='';
   if(e.t==='street'&&e.hoods===1&&e.hint&&$('#q-rad').value==='')p.hood='';
   PU=[];applyParsed(p);closeSugg();runQuick();smartEl.value=lastCanon;smartEl.focus()}
@@ -1899,7 +1924,7 @@ $('#qNear').onclick=()=>{const b=$('#qNear');
   navigator.geolocation.getCurrentPosition(pos=>{done();const la=pos.coords.latitude,lo=pos.coords.longitude;let best=null,bd=1e15;
       for(const r of xy){const d=geoDist(la,lo,r.lat,r.lng);if(d<bd){bd=d;best=r}}
       if(bd>3000){toast(`אין בנתונים עסקאות בטווח 3 ק"מ ממך. הקרובה ביותר ב${best.city}, ${(bd/1000).toFixed(1)} ק"מ ממך.`);return}
-      QX.geo=true;QX.lat=la;QX.lng=lo;QX.house='';PU=[];$('#q-city').value=best.city;$('#q-hood').value='';$('#q-street').value='';
+      QHOME=false;QX.geo=true;QX.lat=la;QX.lng=lo;QX.house='';PU=[];$('#q-city').value=best.city;$('#q-hood').value='';$('#q-street').value='';
       if(!$('#q-rad').value)$('#q-rad').value='500';fillDL();runQuick()},
     err=>{done();toast(err&&err.code===1?'הגישה למיקום נחסמה. אשר מיקום בהגדרות הדפדפן, או חפש לפי כתובת.':'לא הצלחתי לקבל מיקום מהמכשיר. נסה שוב או חפש לפי כתובת.')},
     {enableHighAccuracy:true,timeout:12000,maximumAge:60000})};
@@ -1989,6 +2014,7 @@ const readQ=()=>{const r=($('#q-rooms input:checked')||{}).value;const a=parseFl
   return{city:$('#q-city').value.trim(),hood:$('#q-hood').value.trim(),street:$('#q-street').value.trim(),rooms:r?+r:null,area:isFinite(a)&&a>0?a:null,radius:+$('#q-rad').value||0,idx:$('#q-idx').checked,house:QX.house||'',...(QX.geo&&+$('#q-rad').value?{lat:QX.lat,lng:QX.lng}:{})}};
 ['q-rad','q-idx'].forEach(id=>$('#'+id).addEventListener('change',()=>runQuick()));
 function runQuick(){
+  if(QHOME){smartEl.value='';$('#q-chips').innerHTML='';renderHome();return}
   const q=readQ();LS.set('ms.quick',q);const el=$('#qres');syncSmart(q);
   if(needCity(q.city)){el.innerHTML=loadingHTML(q.city);ensureCity(q.city).then(ok=>{if(ok)runQuick()});return}
   if(!q.city){el.innerHTML='<p>הקלד כתובת, רחוב, שכונה או עיר כדי להתחיל.</p>';return}
@@ -2016,7 +2042,7 @@ function runQuick(){
   if(!sp)tips.push('אין עדיין פרופיל מומחה לאזור הזה. במצב המקצועי אפשר לשמור החרגות והערות שטח, והן יוחלו אוטומטית גם כאן.');
   if(R.lst.n&&L.hood.med)tips.push(`יש ${R.lst.n} מודעות פעילות. המחיר המבוקש החציוני שלהן הוא ${N(R.lst.med)} ₪ למ"ר, ${R.lst.med>=L.hood.med?'גבוה':'נמוך'} ב-${Math.abs((R.lst.med/L.hood.med-1)*100).toFixed(1)}% מחציון העסקאות שבוצעו.`);
   const BL=bottomLine(R,q,place,rl);S.bl=BL;
-  el.innerHTML=`${BL?BL.html:''}<div class="qhead"><h3>${esc(place)} · ${esc(rl)}: <span class="n">${N(L.hood.mean)}</span> ₪ למ"ר בממוצע</h3>
+  el.innerHTML=`<div class="qback"><button type="button" class="btn sm" data-home>→ חזרה לעסקאות האחרונות</button></div>${BL?BL.html:''}<div class="qhead"><h3>${esc(place)} · ${esc(rl)}: <span class="n">${N(L.hood.mean)}</span> ₪ למ"ר בממוצע</h3>
     <p>${q.idx&&R.IX?'<b>מחירים מותאמים להיום</b> · ':''}${q.radius&&R.center?'<b>רדיוס '+(q.radius>=1000?q.radius/1000+' ק"מ':q.radius+' מ\'')+'</b> · ':''}חציון <span class="n">${N(L.hood.med)}</span> ₪ למ"ר · מחיר חציוני לעסקה ${mil(L.hood.medPrice)} · מבוסס על ${L.hood.n} עסקאות ${R.win?'ב-':'ב'}${winTxt}. <span class="conf ${R.conf}">${confTxt}</span>${sp?' · הוחל הפרופיל השמור שלך':''}</p><p style="margin-top:10px">${gmA((q.street?q.street+', ':'')+(q.hood?q.hood+', ':'')+q.city,'פתח את האזור ב-GovMap')} <span class="hint">— שם אפשר להדליק את שכבת "עסקאות נדל"ן", תב"ע וגבולות גוש/חלקה.</span></p></div>
    ${R.est&&!BL?`<div class="est"><span>שווי מוערך לדירה של ${N(q.area)} מ"ר</span><b class="n">${mil(R.est.v)}</b><span>טווח סביר: <span class="n">${mil(R.est.lo)} – ${mil(R.est.hi)}</span></span></div>`:''}
    <div class="lv">${q.street?lvl('ברחוב '+esc(q.street),L.street,false):''}${lvl(q.hood?'בשכונה · '+esc(rl):'בעיר · '+esc(rl),L.hood,true)}${q.hood?lvl('בשכונה · כל הדירות',L.hoodAll,false)+lvl('בכל '+esc(q.city)+' · '+esc(rl),L.city,false):''}</div>
@@ -2036,7 +2062,7 @@ function runQuick(){
 $('#qf').addEventListener('submit',e=>{e.preventDefault();smartSubmit()});
 $('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-bl]');if(b)blAct(b.dataset.bl)});
 $('#q-rooms').addEventListener('change',runQuick);
-$('#qToPro').onclick=()=>{const q=readQ();if(q.city&&[...$('#f-city').options].some(o=>o.value===q.city)){$('#f-city').value=q.city;fillHoods();$$('#f-hoods input').forEach(i=>i.checked=!!q.hood&&i.value===q.hood)}
+const _qToProUnused=()=>{const q=readQ();if(q.city&&[...$('#f-city').options].some(o=>o.value===q.city)){$('#f-city').value=q.city;fillHoods();$$('#f-hoods input').forEach(i=>i.checked=!!q.hood&&i.value===q.hood)}
   $('#f-street').value=q.street;$('#f-rmin').value=q.rooms!=null?String(q.rooms>=6?6:q.rooms):'';$('#f-rmax').value=q.rooms!=null&&q.rooms<6?String(q.rooms):'';
   if(q.rooms!=null)$('#s-rooms').value=q.rooms;if(q.area)$('#s-area').value=q.area;setMode('pro')};
 function setMode(m){document.body.classList.toggle('quickmode',m==='quick');document.body.classList.toggle('devmode',m==='dev');document.body.classList.toggle('brokermode',m==='broker');$$('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));LS.set('ms.mode',m);if(m==='pro'){compute();requestAnimationFrame(drawChart)}else if(m==='dev'){if(!D.city&&S.deals.length){D.city=$('#q-city').value||S.deals[0].city;D.hood=$('#q-hood').value||''}devFill();renderDev();setStep(LS.get('ms.devStep')||'area')}else if(m==='broker'){brFill();setBrTab(LS.get('ms.brTab')||'new')}else{fillDL();runQuick()};railSync()}
@@ -2747,6 +2773,44 @@ $('#br-deck').onclick=async()=>{if(!O.prop.city){toast('הזן עיר ורחוב
 
 $('#z-max').onclick=()=>{const r=DevEngine.residual(D);if(r.L>0){D.ask=Math.round(r.L/10000)*10000;devSave();devFill();devLand();devZero()}else toast('אין מחיר מקסימלי חיובי – בדוק את ההנחות בצעד 2')};
 $('#z-edit').onclick=()=>setStep('land');
+/* ================= HOME (v21): recent deals feed for brokers and developers ================= */
+let QHOME=true,FEED=null,feedCity='',feedN=25;
+async function feedData(){if(FEED)return FEED;
+  const loc=S.deals.filter(r=>!r.remote&&r.price>0&&r.date).map(r=>({date:r.date,city:r.city,street:r.street&&r.street!=='לא צוין'?r.street:'',house:r.houseNo||'',hood:r.hood||'',price:r.price,area:r.area,rooms:r.rooms,floor:r.floor,est:false}));
+  let od=[];const b=odBase();
+  if(b){try{const r=await fetch(b+'latest.json');if(r.ok){const j=await r.json();od=j.rows.map(x=>{const d=String(x[0]);return{date:Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)),city:x[1],street:x[2],house:'',hood:'',price:x[3],area:x[4],rooms:rEst(x[4]),floor:x[5],est:true}})}}catch(e){}}
+  FEED=loc.concat(od).sort((a,b)=>b.date-a.date);return FEED}
+const cityShort=c=>String(c||'').replace(/\s*-\s*יפו$/,'').replace(/\s+-/g,'-');
+function tickItem(d,hide){const pp=d.area?Math.round(d.price/d.area):null,ad=[d.street,d.house].filter(Boolean).join(' ')||d.hood||'';
+  return`<button type="button" class="tk" data-fc="${esc(d.city)}" data-fs="${esc(d.street)}"${hide?' tabindex="-1"':''}><b>${esc(cityShort(d.city))}</b>${ad?`<span>${esc(ad)}</span>`:''}${d.rooms!=null?`<span>${d.est?'~':''}${d.rooms>=6?'6+':d.rooms} חד׳</span>`:''}<span class="n tkp">${mil(d.price)}</span>${pp?`<span class="n">${N(pp)} ₪/מ"ר</span>`:''}<em class="n">${dmy(d.date)}</em></button>`}
+async function renderTicker(){const F=await feedData(),top=F.slice(0,24);const t=$('#ticker');if(!top.length){t.hidden=true;return}t.hidden=false;
+  $('#tkTrack').innerHTML=`<div class="tkg">${top.map(d=>tickItem(d,false)).join('')}</div><div class="tkg" aria-hidden="true">${top.map(d=>tickItem(d,true)).join('')}</div>`}
+function goTool(g){const b=$(`#rail [data-go="${g}"]`);if(b)b.click()}
+async function renderHome(){const el=$('#qres');const F=await feedData();if(!QHOME)return;
+  const cnt={};F.forEach(d=>cnt[d.city]=(cnt[d.city]||0)+1);const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,10);
+  const list=F.filter(d=>!feedCity||d.city===feedCity),show=list.slice(0,feedN),hasNew=F.some(d=>!d.est),newest=F[0];
+  const tools=[['quick','ti-search','בחינת אזור','עסקאות ושווי משוער לכל רחוב','focus'],['broker','ti-file','הזמנת שירותי תיווך','טופס, חתימה בקישור והשוואה'],['dev:zero','ti-receipt','דוח אפס','הכנסות, הוצאות ורווח'],['dev:land','ti-building','ערך קרקע','כמה אפשר לשלם על מגרש'],['dev:yield','ti-building-warehouse','נכס מניב','בנייה להשכרה ותשואה']];
+  el.innerHTML=`<section class="home" aria-label="דף הבית">
+   <div class="htools">${tools.map(t=>`<button type="button" class="htool" data-tool="${t[0]}"${t[4]?' data-focus="1"':''}><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
+   <div class="dcard hfeed">
+    <div class="hfh"><h3>עסקאות אחרונות ${feedCity?'ב'+esc(cityShort(feedCity)):'בכל הארץ'}</h3><span class="hint">${list.length} עסקאות${newest?' · האחרונה ב-'+dmy(newest.date):''}</span></div>
+    <div class="hchips" role="group" aria-label="סינון לפי עיר"><button type="button" class="hc" data-fcity="" aria-pressed="${!feedCity}">כל הארץ</button>${top.map(c=>`<button type="button" class="hc" data-fcity="${esc(c)}" aria-pressed="${feedCity===c}">${esc(cityShort(c))}</button>`).join('')}</div>
+    <div class="scroll" style="max-height:none"><table class="qtable hft"><thead><tr><th>תאריך</th><th>עיר</th><th>כתובת</th><th class="num">חד׳</th><th class="num">מ"ר</th><th class="num">קומה</th><th class="num">מחיר</th><th class="num">₪/מ"ר</th><th><span class="sr">פעולה</span></th></tr></thead>
+     <tbody>${show.map(d=>`<tr><td class="n">${dmy(d.date)}</td><td>${esc(cityShort(d.city))}</td><td>${esc([d.street,d.house].filter(Boolean).join(' ')||d.hood||'—')}</td><td class="num n">${d.rooms!=null?(d.est?'~':'')+d.rooms:'—'}</td><td class="num n">${d.area?N(d.area):'—'}</td><td class="num n">${d.floor??'—'}</td><td class="num n">${mil(d.price)}</td><td class="num n">${d.area?N(d.price/d.area):'—'}</td><td><button type="button" class="btn sm" data-fc="${esc(d.city)}" data-fs="${esc(d.street)}">בחן אזור</button></td></tr>`).join('')}</tbody></table></div>
+    ${list.length>feedN?`<button type="button" class="btn" id="hMore">הצג עוד</button>`:''}
+    <p class="hint" style="margin:0">${hasNew?'עסקאות מ-2026 זמינות כרגע בחדרה ובפרדס חנה. ':''}${odBase()?'בשאר הארץ הנתונים מגיעים עד ספטמבר 2024 (מאגר עסקאות פתוח, odata.org.il, CC BY). "~" ליד מספר החדרים: משוער לפי השטח.':'בגרסה זו מוצגות רק העסקאות שנטענו למערכת. באתר מוצגות גם עסקאות מכל הארץ.'}</p>
+   </div></section>`}
+async function exploreArea(city,street){QHOME=false;QX.geo=false;QX.house='';PU=[];$('#q-city').value=city||'';$('#q-hood').value='';$('#q-street').value=street||'';
+  setRooms(null);$('#q-area').value='';$('#q-rad').value='';if(!document.body.classList.contains('quickmode'))setMode('quick');
+  await ensureCity(city);runQuick();setTimeout(()=>{const r=$('#qres');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-fc]');if(t&&t.closest('#quick')){exploreArea(t.dataset.fc,t.dataset.fs);return}
+  const c=e.target.closest('[data-fcity]');if(c){feedCity=c.dataset.fcity;feedN=25;renderHome();return}
+  if(e.target.closest('#hMore')){feedN+=25;renderHome();return}
+  const h=e.target.closest('[data-home]');if(h){QHOME=true;runQuick();window.scrollTo({top:0,behavior:'smooth'});return}
+  const tl=e.target.closest('[data-tool]');if(tl){if(tl.dataset.focus){smartEl.focus();smartEl.scrollIntoView({block:'center',behavior:'smooth'})}else goTool(tl.dataset.tool)}});
+$('#tkPause').onclick=()=>{const p=$('#ticker').classList.toggle('paused');$('#tkPause').setAttribute('aria-pressed',p);$('#tkPause').setAttribute('aria-label',p?'הפעל את הגלילה':'עצור את הגלילה');$('#tkPause').textContent=p?'▶':'❚❚'};
+$('#qf').addEventListener('change',e=>{if(e.target.id!=='q-smart')QHOME=false});
+
 /* ================= SIDE RAIL ================= */
 function railSync(){const m=document.body.classList.contains('quickmode')?'quick':document.body.classList.contains('devmode')?'dev':document.body.classList.contains('brokermode')?'broker':'pro';
   $$('#rail [data-go]').forEach(b=>{const g=b.dataset.go,on=g===m||(m==='dev'&&g==='dev:'+devStep);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
@@ -2754,7 +2818,7 @@ const railOpen=o=>{$('#rail').classList.toggle('open',o);$('#railBg').classList.
 $('#menuBtn').onclick=()=>railOpen(true);$('#railClose').onclick=()=>{railOpen(false);$('#menuBtn').focus()};$('#railBg').onclick=()=>railOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rail').classList.contains('open')){railOpen(false);$('#menuBtn').focus()}});
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='railClose')return;
-  if(b.dataset.go){const [m,st]=b.dataset.go.split(':');setMode(m);if(st)setStep(st);window.scrollTo({top:0});railOpen(false);return}
+  if(b.dataset.go){const [m,st]=b.dataset.go.split(':');if(m==='quick'&&!st)QHOME=true;setMode(m);if(st)setStep(st);window.scrollTo({top:0});railOpen(false);return}
   const a=b.dataset.act;
   if(a==='import'){railOpen(false);$('#bImport').click()}
   else if(a==='export'){if(!document.body.classList.contains('devmode')&&!S.last)compute();if(document.body.classList.contains('devmode'))$('#pj-xls').click();else $('#bExport').click()}
@@ -2776,10 +2840,11 @@ compute();renderTemplates();renderSrc();
 {const lq=LS.get('ms.quick');const q=lq&&lq.city?lq:(S.sample?{city:'חדרה',hood:'שכונת הפארק',street:'',rooms:4,area:105}:{city:(S.deals[0]||{}).city||'',hood:'',street:'',rooms:null,area:null});
  $('#q-city').value=q.city||'';$('#q-hood').value=q.hood||'';$('#q-street').value=q.street||'';$('#q-area').value=q.area||'';
  const ri=$$('#q-rooms input').find(i=>i.value===(q.rooms==null?'':String(q.rooms)));if(ri)ri.checked=true;
- setMode(['pro','dev','broker'].includes(LS.get('ms.mode'))?LS.get('ms.mode'):'quick')}
+ setMode(['dev','broker'].includes(LS.get('ms.mode'))?LS.get('ms.mode'):'quick')}
 const openSignHash=()=>{if(location.hash.startsWith('#sign='))unpack(location.hash.slice(6)).then(p=>renderSign(p)).catch(()=>{document.body.classList.add('signmode');$('#sign').innerHTML='<div class="sgw sgbody"><div class="dcard"><h3>הקישור לא תקין</h3><p>ייתכן שהקישור נחתך בהעתקה. בקש/י מהמתווך לשלוח אותו שוב.</p></div></div>'})};
 openSignHash();window.addEventListener('hashchange',openSignHash);
-odIndex().then(ix=>{if(!ix)return;const b=document.body.classList;if(b.contains('quickmode'))runQuick();else if(b.contains('brokermode'))brView()});
+renderTicker();if(QHOME&&document.body.classList.contains('quickmode'))renderHome();
+odIndex().then(ix=>{FEED=null;renderTicker();if(!ix)return;const b=document.body.classList;if(b.contains('quickmode'))runQuick();else if(b.contains('brokermode'))brView()});
 const openDeckHash=()=>{if(location.hash.startsWith('#deck='))unpack(location.hash.slice(6)).then(D=>openDeck(D,{link:true})).catch(()=>toast('קישור המצגת לא תקין'))};openDeckHash();window.addEventListener('hashchange',openDeckHash);
 cap('db').then(async db=>{if(!db)return;S.db=db;
   try{for(const kind of ['profiles','templates','projects']){const snap=await db.collection(kind).get();snap.docs.forEach(d=>{S[kind][d.id]=clone(d.data())});LS.set('ms.'+kind,S[kind])}}catch(e){}
