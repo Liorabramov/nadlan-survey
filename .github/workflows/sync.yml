@@ -1,8 +1,9 @@
 name: עדכון נתונים לילי
 
 on:
-  schedule:
-    - cron: "23 0 * * *"        # every night, ~02:23-03:23 Israel time
+  # Nightly schedule paused: GovMap now requires reCAPTCHA for deal data, so automatic sync cannot work.
+  # schedule:
+  #   - cron: "23 0 * * *"
   workflow_dispatch:
     inputs:
       cities:
